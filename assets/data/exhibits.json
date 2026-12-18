@@ -1,0 +1,241 @@
+[
+  {
+    "slug": "beam-benders",
+    "title": "Beam Benders",
+    "shortDescription": "An optics room for Laser and optical element experiment",
+    "category": "Hands-on Experiments",
+    "image": "assets/img/exhibits/beam-benders.jpg",
+    "bookableResourceId": "optics-room",
+    "paragraphs": [
+      "🔬 Laser Parallel Beam Demonstration Setup",
+      "The Source: Instead of one laser, the setup uses a laser ray box (sometimes called a laser optics kit). It contains a laser diode and a set of slits or beam-splitting optics that produce several parallel beams (usually 3–5 thin red beams). These beams travel side by side like a fan of parallel rays.",
+      "What It Demonstrates:",
+      "• Refraction with Lenses: Place a convex lens and the parallel beams converge to a focal point. Place a concave lens and the parallel beams diverge outward. Students can see the geometry of how lenses bend light.",
+      "• Prisms: A triangular prism bends all the beams together, showing refraction clearly. With multiple beams, it’s easier to visualize angles and how the medium affects light.",
+      "• Mirrors: A flat mirror reflects the entire bundle, showing angle of incidence = angle of reflection. A concave mirror can focus the beams, while a convex mirror spreads them.",
+      "• Total Internal Reflection (TIR): With a semicircular acrylic block, you can send the beam bundle inside and show how, beyond a critical angle, all rays reflect back — a great way to visualize fiber optic principles.",
+      "• Parallel Beam Geometry: Students can literally see ray diagrams come to life — what’s usually drawn in textbooks becomes a glowing pattern of red lines.",
+      "Why It’s Powerful: Multiple parallel laser beams make invisible geometry visible. It demonstrates principles of optics, geometry, and wave behavior in a dramatic and intuitive way. Safer and clearer than a single laser pointer, because beams are spread out and less intense.",
+      "✨ In short: A parallel laser beam demonstration uses a laser ray box to project several thin, parallel beams. When passed through lenses, prisms, or mirrors, the beams bend, focus, and spread — turning textbook ray diagrams into a live, glowing experiment."
+    ]
+  },
+  {
+    "slug": "n-queen-problem",
+    "title": "N Queen Problem",
+    "shortDescription": "An Excellent Chess Puzzle",
+    "category": "Hands-on Experiments",
+    "image": "assets/img/exhibits/n-queen-problem.jpg",
+    "paragraphs": [
+      "The N-Queens Problem",
+      "Goal: Place N queens on an N × N chessboard so that no two queens threaten each other. Queens can attack horizontally, vertically, and diagonally, so none can share a row, column, or diagonal. Example: N = 4 → there are 2 solutions. N = 8 → the famous \"8-Queens problem\" has 92 solutions.",
+      "Computer Demo: A computer demo typically shows:",
+      "• Board Setup: An empty chessboard appears on the screen. The program tries to place queens one by one.",
+      "• Backtracking in Action: The algorithm places a queen in the first safe spot of a row. If a conflict arises later, it backtracks (removes the queen and tries the next spot). This continues until all N queens are safely placed.",
+      "• Visualization: Each step can be shown live: Queens appearing and disappearing, conflicted squares marked with red highlights, valid placements shown with green queens. Once a solution is found, the full board is displayed.",
+      "• Multiple Solutions: For larger N, the demo can cycle through all valid solutions automatically. Sometimes, animations show symmetry between solutions.",
+      "• Educational Value: Demonstrates recursion and backtracking. Makes abstract algorithms visual and interactive. Can be scaled from N = 4 (small puzzle) up to N = 20 or more (big challenge)."
+    ]
+  },
+  {
+    "slug": "layers-of-the-ocean",
+    "title": "Layers of the Ocean",
+    "shortDescription": "A demo of the ocean layers",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/layers-of-the-ocean.jpg",
+    "paragraphs": [
+      "Ocean Layers Demonstration",
+      "The ocean is divided into layers based on temperature, light, and density. You can show this with a colorful, hands-on demo.",
+      "Materials Needed: A tall clear glass or cylinder, water, food coloring (different colors for different layers), salt, ice cubes (optional), and a dropper or pipette.",
+      "Steps:",
+      "• Surface Layer (Epipelagic Zone): Take plain water and add a light blue dye. Pour it gently into the top of the container. This represents the sunlit zone where most life exists.",
+      "• Thermocline / Twilight Zone (Mesopelagic Zone): Prepare water with a little salt and a darker blue dye. Carefully layer it below the lighter water using a dropper or by tilting the container and pouring slowly. This layer is denser and cooler.",
+      "• Deep Ocean (Bathypelagic and Abyssal Zones): Mix a stronger salt solution with very dark blue or black dye. Add it beneath the other layers. This represents the dark, high-pressure zones.",
+      "• Optional — Polar Layer: Drop in some ice cubes on top to show how cold water sinks and drives ocean circulation.",
+      "What Students See: Distinct layers of color stacked in the container, just like the ocean’s layers in real life. If stirred slightly, they can watch how the layers resist mixing, because of density differences (saltier, colder water sinks).",
+      "Takeaway: This simple demo shows that the ocean is not uniform: warm, light-filled, low-density water floats on top; cold, dark, salty, dense water sinks to the bottom. These layers shape marine life and global circulation.",
+      "✨ In short: A clear container with dyed saltwater layers becomes a mini ocean in the classroom, demonstrating how density creates distinct ocean layers."
+    ]
+  },
+  {
+    "slug": "avogadro-number",
+    "title": "Avogadro Number",
+    "shortDescription": "A visual demonstration of Avogadro Number",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/avogadro-number.jpg",
+    "paragraphs": [
+      "Avogadro’s Number (Nₐ): It is the number of atoms, ions, or molecules in one mole of a substance.",
+      "Visual Weight Demonstration:",
+      "• Carbon Example: Avogadro’s number of carbon-12 atoms weighs exactly 12 grams. A small lump of graphite weighing 12 g contains ~6.022 × 10²³ carbon atoms. Demonstration: show students a piece of graphite or coal — “This small lump holds a number of atoms so large it would take millions of years to count.”",
+      "• Copper Example: One mole of copper atoms weighs about 63.5 g (a chunk of copper metal about the size of a large coin). This piece contains 6.022 × 10²³ copper atoms. Teachers sometimes pass around a copper coin to let students feel the weight of a mole of atoms.",
+      "• Water Example: 18 mL of water (about a tablespoon) contains one mole of H₂O molecules. That means just a spoonful of water holds ~6.022 × 10²³ molecules — a staggering number.",
+      "Why it Works: By tying Avogadro’s number to the weight of everyday objects (a coin, a spoon of water, a lump of carbon), students can feel the concept of a mole instead of only seeing a giant number on paper. It demonstrates that, even though atoms are unimaginably small, Avogadro’s number brings them into the scale of grams, which we can handle.",
+      "✨ In short: The visual weight demonstration of Avogadro’s number uses real objects like a graphite lump, a coin of copper, or a spoonful of water to show that a mole — 6.022 × 10²³ particles — corresponds to something you can actually hold in your hand."
+    ]
+  },
+  {
+    "slug": "metal-organic-framework",
+    "title": "Metal Organic Framework",
+    "shortDescription": "A chemistry ball and stick model",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/metal-organic-framework.jpg",
+    "paragraphs": [
+      "Ball-and-Stick Model in Chemistry: The ball-and-stick model is a 3D molecular representation widely used in chemistry to visualize the structure of molecules. It helps students and scientists understand how atoms are connected and arranged in space.",
+      "Key Features:",
+      "• Balls → represent atoms. Usually color-coded: Carbon (C) = black or gray; Hydrogen (H) = white; Oxygen (O) = red; Nitrogen (N) = blue; Sulfur (S) = yellow; Halogens = green, purple, etc.",
+      "• Sticks (or rods) → represent chemical bonds. Single, double, or triple bonds can be shown with one, two, or three sticks. The sticks are placed at the correct bond angles, so geometry is preserved (e.g., tetrahedral, trigonal planar, linear).",
+      "What it Shows: ✅ The connectivity of atoms — who bonds to whom. ✅ The bond angles and approximate geometry. ✅ The 3D arrangement of a molecule, which is important for understanding reactivity, polarity, and function.",
+      "Advantages: Simple, intuitive, and visually clear. Useful for teaching and demonstrations. Makes it easy to see the shape and orientation of molecules.",
+      "Limitations: The balls and sticks are not scaled realistically (atoms and bonds are not those sizes). Doesn’t show electron density or the true \"cloud-like\" nature of atoms. Space-filling models (CPK models) give a more realistic sense of actual molecular volume.",
+      "✨ In short: The ball-and-stick model is like a molecular skeleton, where atoms are balls and bonds are sticks, making the invisible world of molecules tangible and easy to visualize."
+    ]
+  },
+  {
+    "slug": "mac-9-crispr-odyssey",
+    "title": "MAC 9: CRISPR ODYSSEY",
+    "shortDescription": "CRISPR odyssey to the TNBC cells",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/mac-9-crispr-odyssey.png",
+    "paragraphs": [
+      "A Crispy Odyssey to the TNBC Cells",
+      "Triple-Negative Breast Cancer (TNBC) cells represent one of the most challenging frontiers in oncology. Unlike other breast cancers, they lack estrogen, progesterone, and HER2 receptors, leaving few conventional treatment options. This absence makes TNBC an elusive adversary, aggressive in growth and prone to recurrence.",
+      "The scientific odyssey into TNBC cells is “crispy” — sharp, urgent, and full of unexpected turns. Researchers are mapping genetic mutations, unraveling signaling pathways, and testing new therapies like immunotherapy, PARP inhibitors, and targeted drugs. Each discovery is a step deeper into this biological labyrinth, bringing us closer to cracking the code of TNBC and offering hope for more effective treatments."
+    ]
+  },
+  {
+    "slug": "chemical-garden",
+    "title": "Chemical Garden",
+    "shortDescription": "A beautiful Chemical Garden",
+    "category": "Hands-on Experiments",
+    "image": "assets/img/exhibits/chemical-garden.webp",
+    "paragraphs": [
+      "A chemical garden is a beautiful and classic chemistry demonstration where vividly colored, plant-like structures grow spontaneously in water. Here’s a clear description of the setup and process:",
+      "Chemical Garden Setup — Materials Needed: A clear glass beaker or tall jar; water (distilled works best); a small amount of sodium silicate solution (water glass); crystals of metal salts (such as copper sulfate, cobalt chloride, nickel sulfate, or iron(III) chloride — each gives a different color).",
+      "Procedure: Fill the beaker with the sodium silicate solution. Drop in a few small crystals of the chosen metal salts. Almost immediately, colorful, branching structures begin to sprout from the crystals and rise through the liquid, looking like underwater plants or corals.",
+      "Why it Happens: The metal salt reacts with silicate ions in the solution to form an insoluble metal silicate membrane around the crystal. This membrane is semi-permeable: water flows in by osmosis, building internal pressure until the membrane ruptures. The rupture allows more salt solution to leak out, which reacts further with sodium silicate, forming a tube that grows upward. The cycle repeats, producing branching, tubular, and often helical or feathery “stalks”.",
+      "Different metal salts create different colors: Copper sulfate → blue-green stalks; Cobalt chloride → purple or pink stalks; Iron salts → brown or orange stalks.",
+      "Result: The beaker soon resembles a miniature underwater garden, with delicate stalks and blooms of many colors. This is why it’s called a chemical garden."
+    ]
+  },
+  {
+    "slug": "gyroscope",
+    "title": "Gyroscope",
+    "shortDescription": "A Gyroscope demonstration",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/gyroscope.png",
+    "paragraphs": [
+      "Gyroscope Experiment: A gyroscope is a spinning wheel or rotor mounted so it can freely rotate in one or more directions. When set in motion, it demonstrates some of the most striking principles of rotational dynamics:",
+      "Setup: A gyroscope is mounted on gimbals or held by a string/axle so that it can pivot freely. The rotor is spun rapidly, either by hand, with a motor, or using a string pull.",
+      "Observation: When the rotor spins, the gyroscope resists changes in the direction of its axis. If you try to tilt it, instead of falling, the gyroscope’s axis shifts sideways in a motion called precession. For example, when one end is supported and gravity pulls down on the other, instead of tipping, the gyroscope turns at a right angle to the applied torque.",
+      "Explanation: This behavior arises because of conservation of angular momentum. The spinning wheel stores angular momentum, and any torque applied doesn’t simply topple it but redirects its axis, causing the precession. The faster the spin, the greater the stability — which is why gyroscopes are used in navigation systems, spacecraft, and airplanes.",
+      "✨ In simple terms: A gyroscope stays upright and turns in unexpected directions because a spinning object resists changes to its motion. Instead of falling, it “dances” around the force of gravity."
+    ]
+  },
+  {
+    "slug": "tippe-top",
+    "title": "Tippe Top",
+    "shortDescription": "A Tippe top demo using magnetic field",
+    "category": "Hands-on Experiments",
+    "image": "assets/img/exhibits/tippe-top.png",
+    "paragraphs": [
+      "The Tip-Top Demonstration (with a Rotating Field): A tip-top is a round spinning top with its center of mass shifted away from its geometric center (often by having a small stem or button on top). When you spin it fast enough on a smooth surface, something surprising happens: instead of spinning calmly like an ordinary top, the tip-top flips over, raising its heavy brass body upward and balancing on the very tip of its stem. This is called inversion.",
+      "Why it happens: The spinning motion creates gyroscopic stability, but friction at the contact point with the surface exerts a torque. Because the center of mass is off-center, this torque causes the top’s axis to slowly tilt. Instead of falling, the top’s energy redistributes, and it climbs upward, inverting itself so that the heavy side is now above. Angular momentum is conserved, but its orientation shifts — a counterintuitive effect!",
+      "Using a Rotating Field: In a demonstration with a rotating magnetic or mechanical field under the brass tip-top, the external field can “pump” angular momentum into the top. This acts like a parametric driver, sustaining the spin and even controlling the direction or speed of inversion. Viewers see the brass top suddenly flip onto its stem and continue spinning — a beautiful, counterintuitive mix of symmetry, friction, and dynamics.",
+      "✨ In short: A brass tip-top placed in a rotating field spins, wobbles, and then astonishingly flips itself upside down, balancing on its stem. The trick lies in hidden asymmetry, torque, and conservation of angular momentum."
+    ]
+  },
+  {
+    "slug": "parametric-resonance",
+    "title": "Parametric Resonance",
+    "shortDescription": "The metronome goes in and out of resonance",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/parametric-resonance.jpg",
+    "paragraphs": [
+      "Parametric Resonance with Three Metronomes: Parametric resonance is a phenomenon where a system absorbs energy efficiently when one of its parameters (like length, stiffness, or support motion) is varied at the right frequency. Instead of forcing the system directly, you “pump” energy into it by modulating something it depends on.",
+      "In the three metronome experiment: Three metronomes are placed on a common platform (like a lightweight board resting on cans or rollers). Each metronome ticks back and forth, transferring tiny kicks of momentum to the board. The board itself can move side-to-side, so the oscillations of one metronome affect the others through the platform’s motion.",
+      "At first, the three metronomes tick out of phase, each with its own rhythm. But as time passes, the platform’s motion couples the oscillators. When conditions are right, energy is transferred between the metronomes in a way that amplifies their synchronization. Eventually, all three “lock in” to the same rhythm — swinging together in unison.",
+      "This self-organization is an example of parametric resonance: the periodic variation of the platform (the “parameter”) resonates with the natural frequency of the metronomes, causing them to align and share energy efficiently.",
+      "✨ In short: Three independent tick-tocks become one steady heartbeat because parametric resonance funnels their scattered rhythms into perfect synchrony."
+    ]
+  },
+  {
+    "slug": "barber-pole",
+    "title": "Barber Pole",
+    "shortDescription": "It creates a captivating helical pattern of colours",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/barber-pole.jpg",
+    "paragraphs": [
+      "When light passes through an optically active medium, such as quartz or a sugar solution, the plane of polarization does not remain fixed. Instead, it is gradually rotated as the light travels forward. This twisting of the polarization direction forms a helical motion inside the medium — a direct consequence of circular birefringence, where left- and right-circularly polarized light move at slightly different speeds.",
+      "When such a material is viewed between crossed polarizers in white light, the rotation angle differs for each wavelength. Some colours are transmitted, others suppressed, and together they form brilliant interference patterns. If the sample is cylindrical, the effect appears as spiralling bands of rainbow colours, like a barber pole winding upwards around an axis. In more complex structures, the result can be elegant helical ribbons of colour, shifting as the light or viewing angle changes.",
+      "The phenomenon combines geometry and optics: the polarization twists like a helix, and the colour bands wrap around in striped, spiralling patterns that are both scientifically revealing and visually mesmerizing."
+    ]
+  },
+  {
+    "slug": "seven-bridges-of-konigsberg",
+    "title": "The Seven Bridges of Königsberg",
+    "shortDescription": "A tactile graph theory and topology puzzle",
+    "category": "Hands-on Experiments",
+    "image": "assets/img/exhibits/seven-bridges.jpg",
+    "paragraphs": [
+      "The Seven Bridges of Königsberg was a famous 18th-century puzzle based on the layout of the city of Königsberg (now Kaliningrad, Russia), which had seven bridges connecting various parts of the city across the Pregel River. The challenge was to devise a walk through the city that would cross each bridge exactly once without repeating any.",
+      "In 1736, mathematician Leonhard Euler proved that such a walk is impossible, marking the beginning of graph theory. He simplified the problem by representing landmasses as points (nodes) and bridges as lines (edges), and discovered that a walk crossing each bridge once (an Eulerian path) is only possible if the graph has exactly zero or two nodes with an odd number of connecting edges.",
+      "Since all four regions in Königsberg had an odd number of bridges, the walk was not possible. Euler's work on this problem laid the foundation for modern graph theory and topology."
+    ]
+  },
+  {
+    "slug": "farnsworth-fusor",
+    "title": "Farnsworth Fusor",
+    "shortDescription": "A simple fusion reactor that does not produce any excess energy.",
+    "category": "Tinkering Lab",
+    "image": "assets/img/exhibits/farnsworth-fusor.png",
+    "paragraphs": [
+      "The Farnsworth Fusor is a type of device that uses electric fields to heat and fuse atoms — essentially a homemade fusion reactor. It was invented in the 1960s by Philo T. Farnsworth, the same brilliant inventor behind the television.",
+      "Unlike massive, multi-billion dollar fusion projects (like tokamaks), the Fusor is small, simple, and has even been built by high school students. But there’s a catch: it produces fusion, but not net energy — it always consumes more power than it generates."
+    ]
+  },
+  {
+    "slug": "hyperloop",
+    "title": "Hyperloop",
+    "shortDescription": "A Maglev Hyperloop is a futuristic transportation system where a pod or capsule levitates using magnets (maglev).",
+    "category": "Tinkering Lab",
+    "image": "assets/img/exhibits/hyperloop.png",
+    "paragraphs": [
+      "🚄 How It Works in a Maglev Hyperloop",
+      "In a Maglev Hyperloop using a Halbach array, here’s how it all comes together:",
+      "🔋 1. The Pod (Vehicle) Has a Halbach Array: A row of permanent magnets is installed on the bottom or sides of the pod in a Halbach configuration. This creates a focused magnetic field downward, toward the track.",
+      "🧲 2. The Track is Conductive (but not magnetic): The track is often made of aluminum or copper — not magnetized, but highly conductive.",
+      "🌀 3. Levitation by Electrodynamic Suspension (EDS): As the Halbach array moves over the track at high speed, it induces eddy currents in the conductive surface. These eddy currents generate opposing magnetic fields, which repel the pod, lifting it upward — no contact, no friction. This is pure physics magic: magnetic levitation without motors or fuel!",
+      "🔧 4. Stabilization: The arrangement also helps center the pod laterally, making it self-stabilizing — the magnetic forces push the pod back to the middle if it drifts."
+    ]
+  },
+  {
+    "slug": "chladni-plates",
+    "title": "Chladni Plates",
+    "shortDescription": "Chladni plates show how sound (or vibrations) creates patterns in solid materials.",
+    "category": "Hands-on Experiments",
+    "image": "assets/img/exhibits/chladni-plates.jpg",
+    "paragraphs": [
+      "When a flat metal plate is vibrated (usually with a violin bow or a frequency generator), the plate resonates at specific natural frequencies. These frequencies produce standing wave patterns on the surface.",
+      "• At these frequencies, some parts of the plate vibrate a lot (antinodes), and others don’t vibrate at all (nodes).",
+      "• If you sprinkle sand or salt on the plate, the grains move away from the vibrating areas and gather along the nodal lines (where there’s no motion).",
+      "🌟 The Patterns: The resulting sand patterns are called Chladni figures. They’re often beautiful symmetrical shapes that depend on the shape of the plate (square, circular, etc.), the frequency of vibration, and the mode of vibration. Each frequency shows a unique pattern — like a musical fingerprint of that note.",
+      "🧠 Why It Matters: Chladni plates are a visual gateway to acoustics, resonance, wave behavior, and modes in 2D systems. They’re used in physics and engineering education, instrument design (like violins and guitars), and even art."
+    ]
+  },
+  {
+    "slug": "newtons-cradle",
+    "title": "Newton's Cradle",
+    "shortDescription": "Demonstrates Conservation of Momentum and Conservation of Energy",
+    "category": "Fundamental Principles Demonstrations",
+    "image": "assets/img/exhibits/newtons-cradle.jpg",
+    "paragraphs": [
+      "Newton’s Cradle is that elegant desktop toy with a row of swinging metal balls — and it’s also a brilliant demonstration of classical mechanics, especially conservation of momentum and conservation of energy.",
+      "⚙️ How It Works: A standard Newton’s Cradle consists of 5 (or more) identical metal balls suspended in a row by thin wires so they just touch each other. When you lift and release one ball at one end, it hits the row and one ball on the opposite end swings out, while the middle balls stay almost still.",
+      "1. 🔄 You lift one ball → it gains potential energy.",
+      "2. 🧲 You let it fall → it converts that to kinetic energy.",
+      "3. 💥 It hits the next ball → energy and momentum transfer through the line.",
+      "4. 🎯 The last ball pops out → same speed, same height (ideally), conserving both energy and momentum.",
+      "📐 What Laws Are Demonstrated? ✅ 1. Conservation of Momentum (total momentum before and after collision stays the same). ✅ 2. Conservation of Energy (total kinetic energy remains constant in an ideal case with no friction or sound loss). ✅ 3. Elastic Collisions (approximates elastic collisions, where no energy is lost to deformation or heat).",
+      "🔄 What If You Lift More Than One Ball? Lift 2 balls → 2 balls swing out on the other side. Lift 3 → 3 come out. That symmetry shows how well momentum and energy pass through the system."
+    ]
+  }
+]

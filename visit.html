@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Your Visit | Crucible — IISER TVM</title>
+  <meta name="description" content="Plan your visit to Crucible Science Exploratorium at IISER Thiruvananthapuram. Request exhibit hall, tinkering lab, and equipment room slots." />
+  <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-left" href="index.html" aria-label="Crucible Home">
+        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
+        <a class="nav-pill" href="index.html">Home</a>
+        <a class="nav-pill" href="exhibits.html">Exhibits</a>
+        <a class="nav-pill" href="gallery.html">Gallery</a>
+        <a class="nav-pill" href="outreach.html">Public Outreach</a>
+        <a class="nav-pill active" href="visit.html">Plan Your Visit</a>
+      </nav>
+      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Campus Hero Carousel -->
+    <section class="campus-carousel" aria-label="IISER Thiruvananthapuram Vithura Campus">
+      <div class="campus-slide active">
+        <img src="assets/img/campus/campus-1.jpg" alt="IISER Thiruvananthapuram Vithura campus surrounded by misty Western Ghats hills" />
+      </div>
+      <div class="campus-slide">
+        <img src="assets/img/campus/campus-2.jpg" alt="IISER Thiruvananthapuram campus view" />
+      </div>
+      <button id="campus-prev" class="carousel-btn prev" type="button" aria-label="Previous campus photo">&#8249;</button>
+      <button id="campus-next" class="carousel-btn next" type="button" aria-label="Next campus photo">&#8250;</button>
+    </section>
+
+    <!-- What to Expect & Additional Info -->
+    <section class="container visit-info-grid">
+      <div class="visit-info-col">
+        <h2>What to Expect</h2>
+        <ul>
+          <li>Interactive science exhibits and live demos.</li>
+          <li>Guided tours led by trained science communicators.</li>
+          <li>Access to select research labs.</li>
+          <li>Optional short science talks or hands-on interactive sessions.</li>
+          <li>Opportunity to interact with researchers.</li>
+        </ul>
+      </div>
+      <div class="visit-info-col">
+        <h2>Additional Information</h2>
+        <ul>
+          <li>Entry is free of cost but requires prior booking.</li>
+          <li>Transport must be arranged by visiting groups.</li>
+          <li>Refreshments and lunches can be arranged by prior booking.</li>
+          <li>All visitors must adhere to safety protocols as instructed.</li>
+          <li>Special sessions for teachers or thematic workshops can be requested in advance.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Book a Service / Equipment Rooms -->
+    <section class="container services-section" aria-labelledby="services-heading">
+      <h2 id="services-heading" class="services-heading">BOOK A SERVICE &amp; EQUIPMENT ROOMS</h2>
+      <p class="services-subheading">
+        Select an exhibit hall, tinkering lab, or equipment room below to request a slot. All bookings are manually reviewed by our coordinator and automatically synced to Google Calendar once approved.
+      </p>
+      <div id="services-grid" class="services-grid"></div>
+    </section>
+
+    <!-- Contact Us -->
+    <section class="container contact-section">
+      <h2>Contact Us</h2>
+      <p>
+        For any queries or to discuss custom sessions, write to us at
+        <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
+      </p>
+      <p>IISER Thiruvananthapuram, Vithura Campus</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">
+      &copy; Indian Institute of Science Education and Research Thiruvananthapuram (IISER TVM), Maruthamala PO, Vithura, Thiruvananthapuram - 695551. Kerala, India
+    </p>
+    <div class="footer-links">
+      <a href="booking.html">Book a Slot</a>
+      <a href="blog.html">Science Blog</a>
+      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/visit.js"></script>
+</body>
+</html>

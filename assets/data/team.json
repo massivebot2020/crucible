@@ -1,0 +1,46 @@
+{
+  "coreTeam": [
+    { "name": "Prof. Joy Mitra", "photo": "assets/img/team/core-01-joy-mitra.jpg" },
+    { "name": "Dr. Jerry A. Fereiro", "photo": "assets/img/team/core-02-jerry-fereiro.jpg" },
+    { "name": "Dr. Shabnam Iyyani", "photo": "assets/img/team/core-03-shabnam-iyyani.jpg" },
+    { "name": "Dr. Vinayak Kamble", "photo": "assets/img/team/core-04-vinayak-kamble.jpg" },
+    { "name": "Dr. Dhanya Rajendran", "photo": "assets/img/team/core-05-dhanya-rajendran.jpg" },
+    { "name": "Dr. Sanu Shameer", "photo": "assets/img/team/core-06-sanu-shameer.jpg" },
+    { "name": "Santosh Roy", "photo": "assets/img/team/core-07-santosh-roy.jpg" },
+    { "name": "Dr. Nagaiah Chamakuri", "photo": "assets/img/team/core-08-nagaiah-chamakuri.jpg" },
+    { "name": "Dr. Rajendra Kurapati", "photo": "assets/img/team/core-09-rajendra-kurapati.jpg" },
+    { "name": "Dr. Vijay Jayaraman", "photo": "assets/img/team/core-10-vijay-jayaraman.png" },
+    { "name": "Dr. Priyanka Majumder", "photo": "assets/img/team/core-11-priyanka-majumder.jpg" },
+    { "name": "Dr. Tuhin Subhra Maity", "photo": "assets/img/team/core-12-tuhin-maity.jpg" },
+    { "name": "Prof. Vinesh Vijayan", "photo": "assets/img/team/core-13-vinesh-vijayan.jpg" },
+    { "name": "Dr. Bhavya P S", "photo": "assets/img/team/core-14-bhavya-ps.jpg" },
+    { "name": "Dr. Ashutosh Pandey", "photo": "assets/img/team/core-15-ashutosh-pandey.jpg" }
+  ],
+  "studentVolunteers": [
+    { "name": "Maadhav Sahni", "photo": "assets/img/team/vol-01-maadhav-sahni.jpg" },
+    { "name": "Mhatre Yash Jitendra", "photo": "assets/img/team/vol-02-mhatre-yash.jpg" },
+    { "name": "Khirabdhi Tanaya", "photo": "assets/img/team/vol-03-khirabdhi-tanaya.jpg" },
+    { "name": "Anika Patil", "photo": "assets/img/team/vol-04-anika-patil.jpg" },
+    { "name": "Aaryaman Rastogi", "photo": "assets/img/team/vol-05-aaryaman-rastogi.jpg" },
+    { "name": "Akshay Prakash Mayachari", "photo": "assets/img/team/vol-06-akshay-mayachari.jpg" },
+    { "name": "Sarthak Thorat", "photo": "assets/img/team/vol-07-sarthak-thorat.jpg" }
+  ],
+  "sacCoreMembers": [
+    { "name": "Devashish Kalmegh", "photo": "assets/img/team/sac-01-devashish-kalmegh.jpg" },
+    { "name": "Ishaani R Kamath", "photo": "assets/img/team/sac-02-ishaani-kamath.jpg" },
+    { "name": "Saswat Subhankar", "photo": "assets/img/team/sac-03-saswat-subhankar.jpg" },
+    { "name": "Samyukta Anand", "photo": "assets/img/team/sac-04-samyukta-anand.webp" },
+    { "name": "Adheena Lakshmi", "photo": "assets/img/team/sac-05-adheena-lakshmi.jpg" },
+    { "name": "Srishti", "photo": "assets/img/team/sac-06-srishti.jpg" },
+    { "name": "Harshita Milind Dalvi", "photo": "assets/img/team/sac-07-harshita-dalvi.jpg" },
+    { "name": "Akshat Kerni", "photo": "assets/img/team/sac-08-akshat-kerni.jpg" },
+    { "name": "Arvind Lomrore", "photo": "assets/img/team/sac-09-arvind-lomrore.jpg" },
+    { "name": "Bhumika Sandeep Kamble", "photo": "assets/img/team/sac-10-bhumika-kamble.jpg" },
+    { "name": "Onkar Pargaonkar", "photo": "assets/img/team/sac-11-onkar-pargaonkar.jpg" },
+    { "name": "Jaikeerthan Arjun S", "photo": "assets/img/team/sac-12-jaikeerthan-arjun.png" },
+    { "name": "Sana Sardesai", "photo": "assets/img/team/sac-13-sana-sardesai.png" },
+    { "name": "Ishitha V R", "photo": "assets/img/team/sac-14-ishitha-vr.jpg" },
+    { "name": "Avrojit Joydhar", "photo": "assets/img/team/sac-15-avrojit-joydhar.jpg" },
+    { "name": "Adrija Basak", "photo": "assets/img/team/sac-16-adrija-basak.jpg" }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "homeStrip": [
+    "assets/img/strip/strip-01.jpg",
+    "assets/img/strip/strip-02.jpg",
+    "assets/img/strip/strip-03.jpg",
+    "assets/img/strip/strip-04.jpg",
+    "assets/img/strip/strip-05.jpg",
+    "assets/img/strip/strip-06.jpg",
+    "assets/img/strip/strip-07.jpg",
+    "assets/img/strip/strip-08.jpg",
+    "assets/img/strip/strip-09.jpg",
+    "assets/img/strip/strip-10.jpg",
+    "assets/img/strip/strip-11.jpg",
+    "assets/img/strip/strip-12.jpg",
+    "assets/img/strip/strip-13.jpg",
+    "assets/img/strip/strip-14.jpg",
+    "assets/img/strip/strip-15.jpg",
+    "assets/img/strip/strip-16.jpg"
+  ],
+  "inauguration": [
+    "assets/img/gallery/inaug-01.jpg",
+    "assets/img/gallery/inaug-02.jpg",
+    "assets/img/gallery/inaug-03.jpg",
+    "assets/img/gallery/inaug-04.png",
+    "assets/img/gallery/inaug-05.jpg",
+    "assets/img/gallery/inaug-06.jpg",
+    "assets/img/gallery/inaug-07.jpg",
+    "assets/img/gallery/inaug-08.jpg",
+    "assets/img/gallery/inaug-09.jpg",
+    "assets/img/gallery/inaug-10.jpg",
+    "assets/img/gallery/inaug-11.jpg",
+    "assets/img/gallery/inaug-12.jpg",
+    "assets/img/gallery/inaug-13.jpg",
+    "assets/img/gallery/inaug-14.jpg",
+    "assets/img/gallery/inaug-15.jpg",
+    "assets/img/gallery/inaug-16.jpg",
+    "assets/img/gallery/inaug-17.jpg",
+    "assets/img/gallery/inaug-18.jpg",
+    "assets/img/gallery/inaug-19.jpg"
+  ],
+  "albums": [
+    {
+      "id": "national-space-day",
+      "title": "National Space Day Celebrations",
+      "photos": [
+        "assets/img/gallery/spaceday-01.jpg",
+        "assets/img/gallery/spaceday-02.jpg",
+        "assets/img/gallery/spaceday-03.jpg",
+        "assets/img/gallery/spaceday-04.jpg"
+      ]
+    },
+    {
+      "id": "govt-sss-vithura",
+      "title": "School Visit: Govt. Senior Secondary School, Vithura",
+      "photos": [
+        "assets/img/gallery/vithura-01.jpg",
+        "assets/img/gallery/vithura-02.jpg"
+      ]
+    },
+    {
+      "id": "govt-lps-chayyam",
+      "title": "School Visit: Govt. L. P. S. Chayyam",
+      "photos": [
+        "assets/img/gallery/chayyam-01.jpg",
+        "assets/img/gallery/chayyam-02.jpg"
+      ]
+    },
+    {
+      "id": "loyola-trivandrum",
+      "title": "School Visit: Loyola Trivandrum",
+      "photos": [
+        "assets/img/gallery/loyola-01.jpg",
+        "assets/img/gallery/loyola-02.jpg",
+        "assets/img/gallery/loyola-03.jpg",
+        "assets/img/gallery/loyola-04.jpg"
+      ]
+    }
+  ]
+}

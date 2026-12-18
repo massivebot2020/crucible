@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crucible | The Science Exploratorium | IISER TVM</title>
+  <meta name="description" content="Crucible — The Science Exploratorium at IISER Thiruvananthapuram. Explore, Engage, Inspire through hands-on science exhibits, demonstrations, and tinkering lab sessions." />
+  <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:wght@400;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-left" href="index.html" aria-label="Crucible Home">
+        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
+        <a class="nav-pill active" href="index.html">Home</a>
+        <a class="nav-pill" href="exhibits.html">Exhibits</a>
+        <a class="nav-pill" href="gallery.html">Gallery</a>
+        <a class="nav-pill" href="outreach.html">Public Outreach</a>
+        <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+      </nav>
+      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <video class="hero-bg-video" autoplay muted loop playsinline poster="assets/img/posters/hero-waves.jpg" aria-hidden="true">
+        <source src="assets/video/hero-waves.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h2 class="hero-title">Crucible</h2>
+        <p class="hero-subtitle">A Science Exploratorium</p>
+        <h1 class="hero-masked-tagline">EXPLORE ENGAGE INSPIRE</h1>
+      </div>
+    </section>
+
+    <!-- Full-Width Showcase Video -->
+    <section class="showcase-video-band" aria-label="Crucible showcase video">
+      <div class="showcase-video-wrap">
+        <video class="showcase-video" controls preload="metadata" playsinline>
+          <source src="assets/video/crucible-showcase.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+    </section>
+
+    <!-- Exhibit Strip Carousel -->
+    <section class="carousel-shell" aria-label="Exhibit photo strip">
+      <button class="carousel-btn prev" type="button" aria-label="Scroll exhibits left">&#8249;</button>
+      <div id="home-strip-track" class="carousel-track"></div>
+      <button class="carousel-btn next" type="button" aria-label="Scroll exhibits right">&#8250;</button>
+    </section>
+
+    <!-- Torn-Paper Lavender Divider & Crucible Horizon -->
+    <section aria-labelledby="horizon-heading">
+      <div class="horizon-divider">
+        <h2 id="horizon-heading" class="horizon-heading">Crucible Horizon</h2>
+      </div>
+      <div class="horizon-split">
+        <div class="horizon-mission">
+          <p>Crucible was established to ignite scientific curiosity in the minds of future leaders.</p>
+          <p>We invite you to visit, explore, and discover through hands-on experiences. There are many ways to get involved with Crucible: whether by stopping by for an engaging session, supporting our mission through donations, or simply helping spread the word.</p>
+          <a class="btn-dark btn-pill" href="booking.html" style="margin-top:8px;">Book a Room or Equipment Slot</a>
+        </div>
+        <div class="carousel-shell">
+          <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <div id="horizon-track" class="carousel-track"></div>
+          <button class="carousel-btn next" type="button" aria-label="Next photo">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Tab Media Hub -->
+    <section class="media-hub" data-tabs aria-label="Crucible media hub">
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="blogs">SCIENCE BLOGS</button>
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab-target="videos">POPULAR SCIENCE VIDEOS</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="youtube">YouTube PLAYLIST</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" data-tab-panel="blogs">
+        <a class="blog-preview-card" href="blog.html">
+          <img src="assets/img/blog/sn-bose.jpg" alt="Satyendra Nath Bose" />
+          <div class="blog-preview-body">
+            <div class="blog-meta">Crucible &middot; Apr 29, 2025 &middot; 2 min read</div>
+            <h3>Satyendra Nath Bose</h3>
+            <p>In this Indian Scientist Blog Series we are covering Satyendra Nath Bose and his contribution to Physics.</p>
+            <span class="btn-dark" style="align-self:flex-start;">Read Article</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="tab-panel active" role="tabpanel" data-tab-panel="videos">
+        <div class="video-embed-frame">
+          <video controls preload="metadata" playsinline>
+            <source src="assets/video/crucible-showcase.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" data-tab-panel="youtube">
+        <div class="video-embed-frame">
+          <iframe
+            src="https://www.youtube.com/embed/videoseries?si=07XkLjkJNklctbKJ&list=PL-NsTPbjEQgZZ0z06u4cXSHmjzjbP-eiK"
+            title="Crucible Science Exploratorium IISER TVM YouTube Playlist"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="text-align:center; margin-top:14px; font-size:14px; color:#76747b;">
+          Watch more on <a href="https://www.youtube.com/@Crucible_IISERTVM" target="_blank" rel="noopener noreferrer" style="color:#372875; font-weight:600;">Crucible: Science Exploratorium IISER TVM (@Crucible_IISERTVM)</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section class="team-section container" aria-labelledby="team-heading">
+      <h2 id="team-heading" class="team-heading">OUR TEAM</h2>
+      <div class="team-layout">
+        <div class="team-intro-col">
+          <img class="team-sunburst" src="assets/img/brand/deco-4.svg" alt="" aria-hidden="true" />
+          <p class="team-intro-text">
+            At the heart of Crucible is a passionate and diverse team committed to making science engaging, accessible, and inspiring for everyone.
+          </p>
+        </div>
+        <div class="accordion-group" data-accordion="single">
+          <div class="accordion-item" data-accordion-item>
+            <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="false">
+              <span>CORE TEAM</span>
+              <span class="chevron" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="accordion-body">
+              <div id="team-core-grid" class="team-grid"></div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="false">
+              <span>STUDENT VOLUNTEERS</span>
+              <span class="chevron" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="accordion-body">
+              <div id="team-volunteers-grid" class="team-grid"></div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="false">
+              <span>SAC CORE MEMBERS</span>
+              <span class="chevron" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="accordion-body">
+              <div id="team-sac-grid" class="team-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="botanical-flourish">
+      <img src="assets/img/brand/deco-2.svg" alt="" aria-hidden="true" />
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">
+      &copy; Indian Institute of Science Education and Research Thiruvananthapuram (IISER TVM), Maruthamala PO, Vithura, Thiruvananthapuram - 695551. Kerala, India
+    </p>
+    <div class="footer-links">
+      <a href="booking.html">Book a Slot</a>
+      <a href="blog.html">Science Blog</a>
+      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
