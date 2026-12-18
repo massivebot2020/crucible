@@ -100,7 +100,14 @@
 
   function findNextAllowedDate(resource) {
     const today = getTodayIST();
+    const nowMin = today.hour * 60 + today.minute;
+    const slotDefs = getSlotDefs(resource);
+    const lastSlotStart = Math.max(...slotDefs.map((s) => parseTimeMin(s.start)));
     const dt = new Date(Date.UTC(today.year, today.month, today.day));
+    // If today's last standard slot is already past (within 30 min), start looking from tomorrow
+    if (nowMin + 30 >= lastSlotStart) {
+      dt.setUTCDate(dt.getUTCDate() + 1);
+    }
     for (let i = 0; i < 60; i++) {
       const y = dt.getUTCFullYear();
       const m = dt.getUTCMonth();
@@ -113,12 +120,22 @@
     return { y: today.year, m: today.month, d: today.day, dateStr: today.dateStr };
   }
 
+  function getSlotDefs(resource) {
+    if (Array.isArray(resource.slots) && resource.slots.length) {
+      return resource.slots;
+    }
+    return [
+      { start: '11:00', end: '13:00', label: '11:00 am – 1:00 pm', period: 'Morning · 2 hr' },
+      { start: '15:00', end: '17:00', label: '3:00 pm – 5:00 pm', period: 'Afternoon · 2 hr' }
+    ];
+  }
+
   function buildBaseSlots(resource, dateStr) {
     const today = getTodayIST();
     const isToday = dateStr === today.dateStr;
     const nowMin = today.hour * 60 + today.minute;
 
-    return (resource.slots || []).map((s) => {
+    return getSlotDefs(resource).map((s) => {
       const startMin = parseTimeMin(s.start);
       const pastToday = isToday && startMin <= nowMin + 30;
       return {
@@ -326,7 +343,7 @@
     }).join('');
 
     const isCustomSelected = Boolean(selectedSlot && selectedSlot.isCustom);
-    const customHtml = activeResource.allowCustomTime ? `
+    const customHtml = (activeResource.allowCustomTime !== false) ? `
       <button
         type="button"
         class="slot-pill slot-pill-wide custom-slot-btn ${isCustomSelected ? 'selected' : ''}"
@@ -561,7 +578,7 @@
   });
 
   try {
-    const res = await fetch('assets/data/resources.json');
+    const res = await fetch('assets/data/resources.json?v=4', { cache: 'no-store' });
     siteMeta = await res.json();
     resources = siteMeta.resources || [];
     renderBanner();

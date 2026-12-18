@@ -20,7 +20,7 @@
   if (!grid) return;
 
   try {
-    const res = await fetch('assets/data/resources.json');
+    const res = await fetch('assets/data/resources.json?v=4', { cache: 'no-store' });
     const data = await res.json();
     grid.innerHTML = data.resources.map((r) => `
       <article class="glass-card service-card" data-tilt data-tilt-max="6">
