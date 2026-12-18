@@ -93,9 +93,9 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1340px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 clamp(28px, 5.5vw, 80px);
+  padding-inline: clamp(36px, 6.5vw, 96px);
 }
 
 /* Scroll Reveal */
@@ -556,7 +556,7 @@ button {
 
 /* Showcase & Horizon Sections */
 .section-pad {
-  padding: 64px 0;
+  padding-block: 64px;
 }
 
 .video-stage {
@@ -647,9 +647,9 @@ button {
 /* Horizon Split */
 .horizon-split {
   display: grid;
-  grid-template-columns: minmax(300px, 38%) 1fr;
+  grid-template-columns: minmax(300px, 42%) 1fr;
   gap: 28px;
-  align-items: stretch;
+  align-items: center;
 }
 
 .horizon-mission {
@@ -666,9 +666,9 @@ button {
 }
 
 .horizon-slide {
-  flex: 0 0 85%;
-  height: 420px;
-  scroll-snap-align: center;
+  flex: 0 0 250px;
+  height: 170px;
+  scroll-snap-align: start;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--glass-border);
@@ -871,7 +871,8 @@ button {
    EXHIBITS PAGE & DETAIL PAGE
    ========================================================================== */
 .page-hero {
-  padding: 52px 0 36px;
+  padding-top: 52px;
+  padding-bottom: 36px;
 }
 
 .category-cards {
@@ -1301,7 +1302,8 @@ button {
    3D GLASS BOOKING CONSOLE (booking.html)
    ========================================================================== */
 .booking-page {
-  padding: 44px 0 64px;
+  padding-top: 44px;
+  padding-bottom: 64px;
 }
 
 .config-banner {
