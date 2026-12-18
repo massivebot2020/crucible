@@ -420,6 +420,7 @@ button {
   height: 100%;
   z-index: 1;
   cursor: grab;
+  touch-action: pan-y;
 }
 
 .hero-3d-content {
@@ -589,6 +590,7 @@ button {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 8px 4px;
 }
@@ -2029,10 +2031,26 @@ button {
 @media (max-width: 900px) {
   .site-header {
     top: 8px;
-    padding: 0 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .header-inner {
+    padding: 8px 12px;
+  }
+  .brand-logo-plate {
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+  .brand-logo-plate img {
+    height: 30px;
   }
   .nav-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    font-weight: 600;
   }
   .brand-right-wrap {
     display: none;
@@ -2040,23 +2058,40 @@ button {
   .main-nav {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 66px;
     left: 12px;
     right: 12px;
-    padding: 16px;
+    padding: 14px;
+    gap: 8px;
     border-radius: var(--radius-md);
-    background: rgba(11, 13, 24, 0.96);
-    border: 1px solid var(--glass-border);
+    background: rgba(10, 12, 22, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     flex-direction: column;
     align-items: stretch;
   }
   .main-nav.open {
     display: flex;
   }
+  .main-nav .nav-pill,
+  .main-nav .nav-cta {
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+  }
   .hero-3d {
-    min-height: 760px;
+    min-height: 620px;
     align-items: flex-start;
-    padding-top: 38px;
+    padding: 28px 0 44px;
+  }
+  .hero-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse 95% 75% at 50% 42%, rgba(6, 7, 12, 0.42), rgba(6, 7, 12, 0.76) 72%, rgba(6, 7, 12, 0.92) 100%);
   }
   .horizon-split,
   .team-layout,
@@ -2074,11 +2109,192 @@ button {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+  .container,
+  .exhibit-detail-wrap,
+  .article-wrap {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .site-footer {
+    margin-top: 48px;
+    padding: 28px 18px 36px;
+  }
+  .section-pad {
+    padding-block: 42px;
+  }
+  .page-hero {
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
+  .booking-page {
+    padding-top: 26px;
+    padding-bottom: 44px;
+  }
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .hero-3d-title {
+    font-size: clamp(42px, 12vw, 56px);
+  }
+  .hero-3d-kicker {
+    font-size: 21px;
+    margin-bottom: 12px;
+  }
+  .hero-3d-tagline {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+  }
+  .hero-3d-lead {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-glass {
+    width: 100%;
+    padding: 13px 18px;
+  }
+  .scene-controls {
+    width: 100%;
+    border-radius: var(--radius-md);
+    justify-content: center;
+    padding: 6px;
+  }
+  .scene-btn {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+  .scene-hint {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .metrics-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: -10px auto 40px;
+  }
+  .metric-card {
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .metric-val {
+    font-size: 22px;
+  }
+  .metric-label {
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+  }
+  .strip-item,
+  .horizon-slide {
+    flex: 0 0 74vw;
+    max-width: 260px;
+    height: 165px;
+  }
+  .inaug-slide {
+    flex: 0 0 82vw;
+    max-width: 320px;
+    height: 215px;
+  }
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  .carousel-btn.prev { left: 8px; }
+  .carousel-btn.next { right: 8px; }
+  .horizon-mission,
+  .visit-info-card,
+  .contact-card,
+  .exhibit-prose,
+  .article-card {
+    padding: 22px 18px;
+  }
+  .tabs-bar {
+    display: flex;
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: 5px;
+  }
+  .tab-btn {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
   .exhibits-grid,
   .category-cards,
-  .metrics-strip,
-  .form-row-2 {
+  .album-grid,
+  .outreach-grid,
+  .form-row-2,
+  .form-row-3 {
     grid-template-columns: 1fr;
+  }
+  .cat-card {
+    min-height: 96px;
+    padding: 18px;
+    font-size: 18px;
+  }
+  .campus-carousel {
+    height: 260px;
+  }
+  .campus-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+  }
+  /* Unified Booking Form Mobile Ergonomics */
+  .unified-booking-form {
+    padding: 20px 16px;
+  }
+  .form-step-head h2 {
+    font-size: 18px;
+  }
+  .resource-selector {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .resource-tab {
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .datetime-box {
+    padding: 14px;
+  }
+  .cal-day {
+    height: 38px;
+    font-size: 13.5px;
+  }
+  .slot-pill-wide {
+    min-height: 54px;
+    padding: 13px 14px;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    padding: 11px 12px;
+  }
+  .exhibit-book-callout {
+    padding: 18px;
+  }
+  .exhibit-book-callout .btn-primary {
+    width: 100%;
   }
 }

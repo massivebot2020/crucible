@@ -480,9 +480,12 @@
     rotY += (targetRotY + pointerX * 0.32 - rotY) * 0.06;
 
     const fov = 640;
+    const isMobile = width <= 640;
     const cx = width > 900 ? width * 0.72 : width * 0.5;
-    const cy = width > 900 ? height * 0.5 : height * 0.65;
-    const scale = Math.min(width, height) / (width > 900 ? 540 : 510);
+    const cy = width > 900 ? height * 0.5 : (isMobile ? height * 0.42 : height * 0.58);
+    const scale = isMobile
+      ? Math.min(width, height) / 470
+      : Math.min(width, height) / (width > 900 ? 540 : 510);
 
     // Subtle cosmic nebula halo
     const halo = ctx.createRadialGradient(cx, cy, 10, cx, cy, 300 * scale);
@@ -500,9 +503,10 @@
     requestAnimationFrame(frame);
   }
 
-  // Pointer, Drag & Double-Click Perturb Interactions
+  // Pointer, Drag & Double-Click Perturb Interactions (scroll-safe on touch screens)
   const heroSection = canvas.closest('.hero-3d') || canvas.parentElement;
   heroSection.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
     const rect = heroSection.getBoundingClientRect();
     pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -517,6 +521,7 @@
   });
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;
     isDragging = true;
     dragStartX = e.clientX;
     dragStartY = e.clientY;
