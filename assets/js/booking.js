@@ -1,15 +1,13 @@
 /**
  * Interactive Equipment & Room Slot Booking Engine
- * Connects to Google Apps Script Web App (backend/Code.gs) for live Google Calendar
- * availability, pending-slot locking, and manual-approval booking requests.
- * Runs cleanly in local Demo Mode when CRUCIBLE_CONFIG.BOOKING_API_URL is blank.
+ * Supports 2-hour standard slots (11:00 am – 1:00 pm & 3:00 pm – 5:00 pm IST)
+ * PLUS Custom Time Requests, with live Google Calendar availability & manual approval.
  */
 (async function () {
   const cfg = window.CRUCIBLE_CONFIG || {};
   const API_URL = (cfg.BOOKING_API_URL || '').trim();
   const IS_LIVE = Boolean(API_URL);
 
-  // DOM references
   const bannerEl = document.getElementById('config-banner');
   const selectorEl = document.getElementById('resource-selector');
   const monthLabelEl = document.getElementById('cal-month-label');
@@ -28,12 +26,14 @@
   let resources = [];
   let activeResource = null;
   let viewYear = 0;
-  let viewMonth = 0; // 0-indexed
-  let selectedDateStr = null; // YYYY-MM-DD
-  let selectedSlot = null; // { time: "13:00", label: "1:00 pm" }
-  const demoLockedSlots = new Map(); // key: `${resourceId}|${date}` -> Map(time -> 'pending')
+  let viewMonth = 0;
+  let selectedDateStr = null;
+  // selectedSlot: { time: "11:00", endTime: "13:00", label: "11:00 am – 1:00 pm", isCustom: false }
+  let selectedSlot = null;
+  let customStart = '09:30';
+  let customEnd = '11:30';
+  const demoLockedSlots = new Map();
 
-  // Helper: current IST date parts
   function getTodayIST() {
     const now = new Date();
     const parts = new Intl.DateTimeFormat('en-CA', {
@@ -65,20 +65,17 @@
   }
 
   function parseTimeMin(hhmm) {
-    const [h, m] = hhmm.split(':').map(Number);
+    const [h, m] = String(hhmm).split(':').map(Number);
     return h * 60 + m;
   }
 
-  function format12h(totalMin) {
+  function format12h(hhmm) {
+    const totalMin = parseTimeMin(hhmm);
     const h24 = Math.floor(totalMin / 60);
     const m = totalMin % 60;
     const ampm = h24 >= 12 ? 'pm' : 'am';
     const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
     return `${h12}:${pad2(m)} ${ampm}`;
-  }
-
-  function formatHHMM(totalMin) {
-    return `${pad2(Math.floor(totalMin / 60))}:${pad2(totalMin % 60)}`;
   }
 
   function formatPrettyDate(dateStr) {
@@ -97,13 +94,13 @@
     const today = getTodayIST();
     const candidateStr = toDateStr(y, mZero, d);
     if (candidateStr < today.dateStr) return false;
-    const dow = new Date(Date.UTC(y, mZero, d)).getUTCDay(); // 0=Sun..6=Sat
+    const dow = new Date(Date.UTC(y, mZero, d)).getUTCDay();
     return resource.days.includes(dow);
   }
 
   function findNextAllowedDate(resource) {
     const today = getTodayIST();
-    let dt = new Date(Date.UTC(today.year, today.month, today.day));
+    const dt = new Date(Date.UTC(today.year, today.month, today.day));
     for (let i = 0; i < 60; i++) {
       const y = dt.getUTCFullYear();
       const m = dt.getUTCMonth();
@@ -117,26 +114,21 @@
   }
 
   function buildBaseSlots(resource, dateStr) {
-    const startMin = parseTimeMin(resource.startTime);
-    const endMin = parseTimeMin(resource.endTime);
-    const step = resource.slotStepMin || 30;
     const today = getTodayIST();
     const isToday = dateStr === today.dateStr;
     const nowMin = today.hour * 60 + today.minute;
 
-    const out = [];
-    for (let t = startMin; t <= endMin; t += step) {
-      const time = formatHHMM(t);
-      const label = format12h(t);
-      const pastToday = isToday && t <= nowMin + 30;
-      out.push({
-        time,
-        endTime: formatHHMM(t + resource.durationMin),
-        label,
+    return (resource.slots || []).map((s) => {
+      const startMin = parseTimeMin(s.start);
+      const pastToday = isToday && startMin <= nowMin + 30;
+      return {
+        time: s.start,
+        endTime: s.end,
+        label: s.label || `${format12h(s.start)} – ${format12h(s.end)}`,
+        period: s.period || '2 hr',
         status: pastToday ? 'past' : 'available'
-      });
-    }
-    return out;
+      };
+    });
   }
 
   function renderBanner() {
@@ -170,17 +162,35 @@
 
     selectorEl.querySelectorAll('[data-resource-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-resource-id');
-        selectResource(id, true);
+        selectResource(btn.getAttribute('data-resource-id'), true);
       });
     });
   }
 
+  function getEffectiveDurationMin() {
+    if (!selectedSlot) return activeResource.durationMin || 120;
+    const diff = parseTimeMin(selectedSlot.endTime) - parseTimeMin(selectedSlot.time);
+    return diff > 0 ? diff : 120;
+  }
+
   function renderSummary() {
     const r = activeResource;
-    const slotText = selectedSlot
-      ? `${formatPrettyDate(selectedDateStr)} at ${selectedSlot.label} (${r.durationMin} min IST)`
-      : 'No time slot selected yet';
+    let slotText = 'No time slot selected yet';
+    let isValidCustom = true;
+
+    if (selectedSlot) {
+      if (selectedSlot.isCustom) {
+        const dur = parseTimeMin(selectedSlot.endTime) - parseTimeMin(selectedSlot.time);
+        if (dur >= 30 && dur <= 480) {
+          slotText = `${formatPrettyDate(selectedDateStr)}, ${format12h(selectedSlot.time)} – ${format12h(selectedSlot.endTime)} IST (Custom Request · ${dur} min)`;
+        } else {
+          isValidCustom = false;
+          slotText = 'End time must be at least 30 min after start time';
+        }
+      } else {
+        slotText = `${formatPrettyDate(selectedDateStr)}, ${selectedSlot.label} IST`;
+      }
+    }
 
     if (groupSizeInput) {
       groupSizeInput.max = String(r.maxGroupSize || 40);
@@ -195,17 +205,23 @@
       <p class="summary-tagline">${r.description}</p>
       <div class="summary-kv">
         <div><strong>Selected Slot:</strong> ${slotText}</div>
-        <div><strong>Duration:</strong> ${r.durationMin} min${r.bufferMin ? ` + ${r.bufferMin} min turnaround buffer` : ''}</div>
+        <div><strong>Session Length:</strong> ${getEffectiveDurationMin()} min${r.bufferMin ? ` + ${r.bufferMin} min prep buffer` : ''}</div>
         <div><strong>Max Group Size:</strong> Up to ${r.maxGroupSize} visitors</div>
         <div><strong>Approval:</strong> Manual coordinator review &rarr; Google Calendar sync</div>
         <div><strong>Location:</strong> ${siteMeta.location}</div>
       </div>
     `;
 
-    submitBtn.disabled = !selectedSlot;
-    submitBtn.textContent = selectedSlot
-      ? `Request ${selectedSlot.label} Slot`
-      : 'Select a Time Slot to Request';
+    submitBtn.disabled = !selectedSlot || !isValidCustom;
+    if (!selectedSlot) {
+      submitBtn.textContent = 'Select a Time Slot to Request';
+    } else if (!isValidCustom) {
+      submitBtn.textContent = 'Fix Custom Time Range';
+    } else if (selectedSlot.isCustom) {
+      submitBtn.textContent = `Request Custom Time (${format12h(selectedSlot.time)} – ${format12h(selectedSlot.endTime)})`;
+    } else {
+      submitBtn.textContent = `Request ${selectedSlot.label} Slot`;
+    }
   }
 
   function renderCalendar() {
@@ -220,9 +236,7 @@
     const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
 
     const cells = [];
-    for (let i = 0; i < firstDow; i++) {
-      cells.push('<span></span>');
-    }
+    for (let i = 0; i < firstDow; i++) cells.push('<span></span>');
     for (let day = 1; day <= daysInMonth; day++) {
       const ds = toDateStr(viewYear, viewMonth, day);
       const allowed = isDateAllowed(activeResource, viewYear, viewMonth, day);
@@ -231,11 +245,7 @@
       if (allowed) classes.push('available');
       if (isSelected) classes.push('selected');
       cells.push(`
-        <button
-          type="button"
-          class="${classes.join(' ')}"
-          data-date="${ds}"
-          ${allowed ? '' : 'disabled'}>
+        <button type="button" class="${classes.join(' ')}" data-date="${ds}" ${allowed ? '' : 'disabled'}>
           ${day}
         </button>
       `);
@@ -274,11 +284,10 @@
         }
       } catch (err) {
         console.error('Availability fetch error:', err);
-        slotsContainerEl.innerHTML = `<div class="slots-loading" style="grid-column:1/-1; color:#b42318;">Could not reach live booking backend. Please retry or email ${siteMeta.contactEmail}.</div>`;
+        slotsContainerEl.innerHTML = `<div class="slots-loading" style="grid-column:1/-1; color:#fecaca;">Could not reach live booking backend. Please retry or email ${siteMeta.contactEmail}.</div>`;
         return;
       }
     } else {
-      // Apply any local demo bookings from this session
       const key = `${activeResource.id}|${selectedDateStr}`;
       const localMap = demoLockedSlots.get(key);
       if (localMap) {
@@ -290,19 +299,14 @@
   }
 
   function renderSlots(slots) {
-    if (!slots.length) {
-      slotsContainerEl.innerHTML = `<div class="slots-loading" style="grid-column:1/-1;">No slots scheduled on this date.</div>`;
-      return;
-    }
-
-    slotsContainerEl.innerHTML = slots.map((s) => {
-      const isSelected = selectedSlot && selectedSlot.time === s.time;
+    const cardsHtml = slots.map((s) => {
+      const isSelected = selectedSlot && !selectedSlot.isCustom && selectedSlot.time === s.time;
       const disabled = s.status !== 'available';
-      const classes = ['slot-pill'];
+      const classes = ['slot-pill', 'slot-pill-wide'];
       if (isSelected) classes.push('selected');
       if (s.status === 'pending') classes.push('pending-slot');
 
-      let tag = '';
+      let tag = `<span class="slot-status-tag">${s.period}</span>`;
       if (s.status === 'booked') tag = `<span class="slot-status-tag">Booked</span>`;
       else if (s.status === 'pending') tag = `<span class="slot-status-tag">Pending Approval</span>`;
       else if (s.status === 'past') tag = `<span class="slot-status-tag">Unavailable</span>`;
@@ -312,6 +316,7 @@
           type="button"
           class="${classes.join(' ')}"
           data-slot-time="${s.time}"
+          data-slot-end="${s.endTime}"
           data-slot-label="${s.label}"
           ${disabled ? 'disabled' : ''}>
           <span>${s.label}</span>
@@ -320,19 +325,79 @@
       `;
     }).join('');
 
+    const isCustomSelected = Boolean(selectedSlot && selectedSlot.isCustom);
+    const customHtml = activeResource.allowCustomTime ? `
+      <button
+        type="button"
+        class="slot-pill slot-pill-wide custom-slot-btn ${isCustomSelected ? 'selected' : ''}"
+        data-custom-trigger>
+        <span>Custom Time Request</span>
+        <span class="slot-status-tag">Pick your preferred IST window</span>
+      </button>
+      <div id="custom-time-box" class="custom-time-box" style="display:${isCustomSelected ? 'block' : 'none'}; grid-column:1/-1;">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="custom-start-time">Preferred Start (IST)</label>
+            <input id="custom-start-time" type="time" value="${customStart}" min="08:00" max="18:00" />
+          </div>
+          <div class="form-field">
+            <label for="custom-end-time">Preferred End (IST)</label>
+            <input id="custom-end-time" type="time" value="${customEnd}" min="08:30" max="19:00" />
+          </div>
+        </div>
+        <p style="margin:8px 0 0; font-size:12px; color:var(--muted);">
+          Custom timings are checked against Google Calendar and manually reviewed by the Crucible coordinator.
+        </p>
+      </div>
+    ` : '';
+
+    slotsContainerEl.innerHTML = cardsHtml + customHtml;
+
     slotsContainerEl.querySelectorAll('button[data-slot-time]').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedSlot = {
           time: btn.getAttribute('data-slot-time'),
-          label: btn.getAttribute('data-slot-label')
+          endTime: btn.getAttribute('data-slot-end'),
+          label: btn.getAttribute('data-slot-label'),
+          isCustom: false
         };
         clearFeedback();
-        slotsContainerEl.querySelectorAll('.slot-pill').forEach((b) => {
-          b.classList.toggle('selected', b === btn);
-        });
+        renderSlots(slots);
         renderSummary();
       });
     });
+
+    const customBtn = slotsContainerEl.querySelector('[data-custom-trigger]');
+    if (customBtn) {
+      customBtn.addEventListener('click', () => {
+        selectedSlot = {
+          time: customStart,
+          endTime: customEnd,
+          label: `${format12h(customStart)} – ${format12h(customEnd)}`,
+          isCustom: true
+        };
+        clearFeedback();
+        renderSlots(slots);
+        renderSummary();
+      });
+    }
+
+    const startInput = document.getElementById('custom-start-time');
+    const endInput = document.getElementById('custom-end-time');
+    if (startInput && endInput) {
+      const syncCustom = () => {
+        customStart = startInput.value || '09:30';
+        customEnd = endInput.value || '11:30';
+        if (selectedSlot && selectedSlot.isCustom) {
+          selectedSlot.time = customStart;
+          selectedSlot.endTime = customEnd;
+          selectedSlot.label = `${format12h(customStart)} – ${format12h(customEnd)}`;
+          renderSummary();
+        }
+      };
+      startInput.addEventListener('change', syncCustom);
+      endInput.addEventListener('change', syncCustom);
+    }
   }
 
   function clearFeedback() {
@@ -368,32 +433,30 @@
     loadSlotsForSelectedDate();
   }
 
-  // Month Navigation
   calPrevBtn.addEventListener('click', () => {
     viewMonth -= 1;
-    if (viewMonth < 0) {
-      viewMonth = 11;
-      viewYear -= 1;
-    }
+    if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
     renderCalendar();
   });
 
   calNextBtn.addEventListener('click', () => {
     viewMonth += 1;
-    if (viewMonth > 11) {
-      viewMonth = 0;
-      viewYear += 1;
-    }
+    if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
     renderCalendar();
   });
 
-  // Form Submission
   formEl.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearFeedback();
 
     if (!selectedSlot || !selectedDateStr) {
-      showFeedback('error', 'Please select a date and an available time slot first.');
+      showFeedback('error', 'Please select a date and time slot first.');
+      return;
+    }
+
+    const durMin = getEffectiveDurationMin();
+    if (selectedSlot.isCustom && (durMin < 30 || durMin > 480)) {
+      showFeedback('error', 'Custom slot duration must be between 30 minutes and 8 hours.');
       return;
     }
 
@@ -424,8 +487,10 @@
       category: activeResource.category,
       date: selectedDateStr,
       startTime: selectedSlot.time,
-      durationMin: activeResource.durationMin,
+      endTime: selectedSlot.endTime,
+      durationMin: durMin,
       bufferMin: activeResource.bufferMin || 0,
+      isCustomTime: Boolean(selectedSlot.isCustom),
       name,
       email,
       phone,
@@ -438,11 +503,10 @@
     submitBtn.textContent = 'Submitting request...';
 
     if (!IS_LIVE) {
-      // Demo mode simulation
       const refId = `CRB-DEMO-${Math.floor(1000 + Math.random() * 9000)}`;
       const key = `${activeResource.id}|${selectedDateStr}`;
       if (!demoLockedSlots.has(key)) demoLockedSlots.set(key, new Map());
-      demoLockedSlots.get(key).set(selectedSlot.time, 'pending');
+      if (!selectedSlot.isCustom) demoLockedSlots.get(key).set(selectedSlot.time, 'pending');
 
       const bookedLabel = selectedSlot.label;
       selectedSlot = null;
@@ -454,14 +518,12 @@
       showFeedback(
         'success',
         `<strong>Preview Request Recorded (${refId})</strong><br/>` +
-        `${activeResource.name} on ${formatPrettyDate(selectedDateStr)} at ${bookedLabel} IST is now marked <em>Pending Approval</em> in this preview.<br/>` +
-        `<small>Once you connect <code>backend/Code.gs</code> in <code>assets/js/config.js</code>, this request will email <strong>${siteMeta.contactEmail}</strong> with one-click Approve/Reject buttons and auto-sync to Google Calendar.</small>`
+        `${activeResource.name} on ${formatPrettyDate(selectedDateStr)}, ${bookedLabel} IST.`
       );
       return;
     }
 
     try {
-      // Send as text/plain so Google Apps Script receives POST without CORS preflight failure
       const resp = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -487,18 +549,17 @@
       showFeedback(
         'success',
         `<strong>Booking Request Received (Ref: ${result.bookingId})</strong><br/>` +
-        `Your request for <strong>${activeResource.name}</strong> on <strong>${formatPrettyDate(selectedDateStr)}</strong> at <strong>${bookedLabel} IST</strong> has been sent to the Crucible coordinator for manual approval.<br/>` +
+        `Your request for <strong>${activeResource.name}</strong> on <strong>${formatPrettyDate(selectedDateStr)}</strong> (${bookedLabel} IST) has been sent to the Crucible coordinator for manual approval.<br/>` +
         `Once approved, you will automatically receive a confirmation email and a Google Calendar invitation.`
       );
     } catch (err) {
       console.error('Booking submission error:', err);
       showFeedback('error', `Could not submit request right now. Please try again or email ${siteMeta.contactEmail}.`);
       submitBtn.disabled = false;
-      submitBtn.textContent = `Request ${selectedSlot.label} Slot`;
+      renderSummary();
     }
   });
 
-  // Boot
   try {
     const res = await fetch('assets/data/resources.json');
     siteMeta = await res.json();
@@ -507,9 +568,7 @@
 
     const params = new URLSearchParams(window.location.search);
     const initialId = params.get('resource') || (resources[0] && resources[0].id);
-    if (resources.length) {
-      selectResource(initialId, false);
-    }
+    if (resources.length) selectResource(initialId, false);
   } catch (err) {
     console.error('Failed to initialize booking page:', err);
     showFeedback('error', 'Failed to load bookable rooms configuration.');

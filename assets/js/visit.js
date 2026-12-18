@@ -30,10 +30,10 @@
           <h3>${r.name}</h3>
           <p class="service-card-tagline">${r.tagline}</p>
           <div class="service-card-meta">
-            <span><strong>Duration:</strong> ${r.durationMin} min${r.bufferMin ? ` (+${r.bufferMin} min prep buffer)` : ''}</span>
-            <span><strong>Hours:</strong> Mon–Fri, 1:00 pm – 5:00 pm IST</span>
+            <span><strong>Duration:</strong> 2 hr sessions${r.bufferMin ? ` (+${r.bufferMin} min prep buffer)` : ''}</span>
+            <span><strong>Slots (Mon–Fri):</strong> 11:00 am – 1:00 pm &amp; 3:00 pm – 5:00 pm IST</span>
+            <span><strong>Custom Time:</strong> Available on request</span>
             <span><strong>Capacity:</strong> Up to ${r.maxGroupSize} visitors</span>
-            <span><strong>Booking:</strong> ${r.feeLabel}</span>
           </div>
           <a class="btn-primary" href="booking.html?resource=${encodeURIComponent(r.id)}">Request to Book &rarr;</a>
         </div>

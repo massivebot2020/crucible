@@ -33,34 +33,40 @@ const CONFIG = {
   RESOURCES: {
     'crucible-exhibit-booking': {
       name: 'Crucible Exhibit Booking',
-      durationMin: 60,
+      durationMin: 120,
       bufferMin: 0,
-      slotStepMin: 30,
       days: [1, 2, 3, 4, 5], // Mon-Fri
-      startTime: '13:00',
-      endTime: '17:00',
+      slots: [
+        { start: '11:00', end: '13:00' },
+        { start: '15:00', end: '17:00' }
+      ],
+      allowCustomTime: true,
       maxGroupSize: 40,
       calendarId: 'primary'
     },
     'tinkering-laboratory-session': {
       name: 'Tinkering Laboratory Session',
-      durationMin: 60,
+      durationMin: 120,
       bufferMin: 25,
-      slotStepMin: 30,
       days: [1, 2, 3, 4, 5],
-      startTime: '13:00',
-      endTime: '17:00',
+      slots: [
+        { start: '11:00', end: '13:00' },
+        { start: '15:00', end: '17:00' }
+      ],
+      allowCustomTime: true,
       maxGroupSize: 20,
       calendarId: 'primary'
     },
     'optics-room': {
       name: 'Optics Room (Beam Benders)',
-      durationMin: 60,
+      durationMin: 120,
       bufferMin: 15,
-      slotStepMin: 30,
       days: [1, 2, 3, 4, 5],
-      startTime: '13:00',
-      endTime: '17:00',
+      slots: [
+        { start: '11:00', end: '13:00' },
+        { start: '15:00', end: '17:00' }
+      ],
+      allowCustomTime: true,
       maxGroupSize: 15,
       calendarId: 'primary'
     }
@@ -225,17 +231,13 @@ function computeDaySlots_(resourceId, res, dateStr) {
     }
   });
 
-  // 3) Evaluate each slot candidate
-  const startMin = timeToMin_(res.startTime);
-  const endMin = timeToMin_(res.endTime);
-  const step = res.slotStepMin || 30;
+  // 3) Evaluate each configured slot window (11:00–13:00, 15:00–17:00)
   const nowMs = Date.now();
   const result = [];
 
-  for (let t = startMin; t <= endMin; t += step) {
-    const hhmm = minToTime_(t);
-    const slotStart = parseIST_(dateStr, hhmm).getTime();
-    const slotEnd = slotStart + (res.durationMin + (res.bufferMin || 0)) * 60000;
+  (res.slots || []).forEach((s) => {
+    const slotStart = parseIST_(dateStr, s.start).getTime();
+    const slotEnd = parseIST_(dateStr, s.end).getTime() + (res.bufferMin || 0) * 60000;
 
     let status = 'available';
     if (slotStart <= nowMs + 30 * 60000) {
@@ -247,9 +249,51 @@ function computeDaySlots_(resourceId, res, dateStr) {
       if (hit) status = hit.status;
     }
 
-    result.push({ time: hhmm, status });
-  }
+    result.push({ time: s.start, endTime: s.end, status });
+  });
   return result;
+}
+
+function checkWindowAvailable_(resourceId, res, dateStr, startTime, endTime) {
+  const dayStart = parseIST_(dateStr, '00:00');
+  const dayEnd = parseIST_(dateStr, '23:59');
+  const reqStart = parseIST_(dateStr, startTime).getTime();
+  const reqEnd = parseIST_(dateStr, endTime).getTime() + (res.bufferMin || 0) * 60000;
+
+  if (reqStart <= Date.now() + 30 * 60000) {
+    return { ok: false, error: 'Selected start time is in the past or too soon.' };
+  }
+
+  const cal = getCalendar_(res.calendarId);
+  const events = cal.getEvents(dayStart, dayEnd);
+  const otherResourceTags = Object.keys(CONFIG.RESOURCES)
+    .filter((id) => id !== resourceId)
+    .map((id) => '[' + CONFIG.RESOURCES[id].name + ']');
+
+  for (let i = 0; i < events.length; i++) {
+    const ev = events[i];
+    const title = ev.getTitle() || '';
+    const isOtherRoom = res.calendarId === 'primary' &&
+      otherResourceTags.some((tag) => title.indexOf(tag) === 0);
+    if (isOtherRoom) continue;
+    if (overlaps_(reqStart, reqEnd, ev.getStartTime().getTime(), ev.getEndTime().getTime())) {
+      return { ok: false, error: 'That custom time overlaps an existing booking on Google Calendar. Please choose another window.' };
+    }
+  }
+
+  const sheetRows = getRowsForDateAndResource_(dateStr, resourceId);
+  for (let i = 0; i < sheetRows.length; i++) {
+    const row = sheetRows[i];
+    const st = String(row.status || '').toUpperCase();
+    if (st === 'APPROVED' || (CONFIG.LOCK_PENDING_SLOTS && st === 'PENDING')) {
+      const sMs = parseIST_(row.date, row.startTime).getTime();
+      const eMs = sMs + (Number(row.durationMin) + Number(row.bufferMin || 0)) * 60000;
+      if (overlaps_(reqStart, reqEnd, sMs, eMs)) {
+        return { ok: false, error: 'That time overlaps an existing booking or pending request. Please pick another time.' };
+      }
+    }
+  }
+  return { ok: true };
 }
 
 // ---------------------------------------------------------------------------
@@ -262,12 +306,14 @@ function createBookingRequest_(data) {
 
   const dateStr = String(data.date || '').trim();
   const startTime = String(data.startTime || '').trim();
+  const isCustomTime = Boolean(data.isCustomTime);
   const name = String(data.name || '').trim();
   const email = String(data.email || '').trim();
   const phone = String(data.phone || '').trim();
   const institution = String(data.institution || '').trim();
   const groupSize = Number(data.groupSize || 1);
-  const notes = String(data.notes || '').trim();
+  const rawNotes = String(data.notes || '').trim();
+  const notes = isCustomTime ? ('[CUSTOM TIME REQUEST] ' + rawNotes).trim() : rawNotes;
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || !/^\d{2}:\d{2}$/.test(startTime)) {
     return { ok: false, error: 'Invalid date or time format.' };
@@ -279,18 +325,41 @@ function createBookingRequest_(data) {
     return { ok: false, error: 'Group size must be between 1 and ' + res.maxGroupSize + '.' };
   }
 
-  // Atomic conflict re-check inside script lock
-  const daySlots = computeDaySlots_(resourceId, res, dateStr);
-  const match = daySlots.find((s) => s.time === startTime);
-  if (!match || match.status !== 'available') {
-    return {
-      ok: false,
-      error: 'Sorry, that time slot was just reserved or is pending approval. Please pick another slot.'
-    };
+  let endTime = '';
+  let durationMin = res.durationMin || 120;
+
+  if (isCustomTime) {
+    if (!res.allowCustomTime) {
+      return { ok: false, error: 'Custom time requests are not enabled for this resource.' };
+    }
+    endTime = String(data.endTime || '').trim();
+    if (!/^\d{2}:\d{2}$/.test(endTime)) {
+      return { ok: false, error: 'Please specify a valid custom end time.' };
+    }
+    durationMin = timeToMin_(endTime) - timeToMin_(startTime);
+    if (durationMin < 30 || durationMin > 480) {
+      return { ok: false, error: 'Custom slot duration must be between 30 minutes and 8 hours.' };
+    }
+    const check = checkWindowAvailable_(resourceId, res, dateStr, startTime, endTime);
+    if (!check.ok) return check;
+  } else {
+    const slotCfg = (res.slots || []).find((s) => s.start === startTime);
+    if (!slotCfg) {
+      return { ok: false, error: 'Invalid slot selected. Choose 11:00 am – 1:00 pm, 3:00 pm – 5:00 pm, or Custom Time.' };
+    }
+    endTime = slotCfg.end;
+    durationMin = timeToMin_(endTime) - timeToMin_(startTime);
+
+    const daySlots = computeDaySlots_(resourceId, res, dateStr);
+    const match = daySlots.find((s) => s.time === startTime);
+    if (!match || match.status !== 'available') {
+      return {
+        ok: false,
+        error: 'Sorry, that time slot was just reserved or is pending approval. Please pick another slot.'
+      };
+    }
   }
 
-  const startMin = timeToMin_(startTime);
-  const endTime = minToTime_(startMin + res.durationMin);
   const bookingId = 'CRB-' + Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyMMdd') + '-' +
     Math.random().toString(36).substring(2, 6).toUpperCase();
   const createdAt = Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
@@ -305,7 +374,7 @@ function createBookingRequest_(data) {
     dateStr,
     startTime,
     endTime,
-    res.durationMin,
+    durationMin,
     res.bufferMin || 0,
     name,
     email,

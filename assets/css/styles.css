@@ -93,9 +93,10 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding-inline: clamp(36px, 6.5vw, 96px);
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-left: clamp(44px, 7vw, 112px);
+  padding-right: clamp(44px, 7vw, 112px);
 }
 
 /* Scroll Reveal */
@@ -158,7 +159,8 @@ button {
   position: sticky;
   top: 14px;
   z-index: 120;
-  padding: 0 clamp(16px, 4.5vw, 64px);
+  padding-left: clamp(24px, 5vw, 80px);
+  padding-right: clamp(24px, 5vw, 80px);
   pointer-events: none;
 }
 
@@ -1002,9 +1004,10 @@ button {
 
 /* Exhibit Detail */
 .exhibit-detail-wrap {
-  max-width: 920px;
+  max-width: 980px;
   margin: 40px auto 64px;
-  padding: 0 24px;
+  padding-left: clamp(44px, 7vw, 112px);
+  padding-right: clamp(44px, 7vw, 112px);
 }
 
 .exhibit-hero-stage {
@@ -1519,8 +1522,31 @@ button {
 
 .slots-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.slot-pill-wide {
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+}
+
+.custom-slot-btn {
+  border-style: dashed;
+  border-color: rgba(242, 184, 102, 0.45);
+  color: var(--gold);
+}
+
+.custom-slot-btn.selected {
+  border-style: solid;
+  color: #ffffff;
+}
+
+.custom-time-box {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 184, 102, 0.35);
 }
 
 .slot-pill {
@@ -1684,9 +1710,10 @@ button {
    BLOG & ACCESSIBILITY
    ========================================================================== */
 .article-wrap {
-  max-width: 840px;
+  max-width: 920px;
   margin: 44px auto 64px;
-  padding: 0 24px;
+  padding-left: clamp(44px, 7vw, 112px);
+  padding-right: clamp(44px, 7vw, 112px);
 }
 
 .article-card {
@@ -1739,7 +1766,7 @@ button {
    ========================================================================== */
 .site-footer {
   margin-top: 72px;
-  padding: 36px 24px 44px;
+  padding: 36px clamp(44px, 7vw, 112px) 44px;
   border-top: 1px solid var(--glass-border);
   text-align: center;
   background: rgba(6, 7, 12, 0.72);
