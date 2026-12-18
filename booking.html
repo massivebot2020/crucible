@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -34,97 +34,124 @@
   </header>
 
   <main class="container booking-page">
-    <div class="section-head">
+    <div class="section-head" style="max-width:960px; margin-inline:auto;">
       <span class="eyebrow"><span class="pulse-dot"></span> Live Google Calendar Sync &middot; Manual Approval</span>
-      <h1 class="section-title">Equipment &amp; Room Slot Booking</h1>
-      <p class="section-subtitle">Select a room or equipment setup, choose an open IST slot, and submit your request. Approved slots sync automatically to Google Calendar.</p>
+      <h1 class="section-title">Book a Room or Equipment Slot</h1>
+      <p class="section-subtitle">Choose your space, pick a date and time slot, and submit your request below—everything in one place.</p>
     </div>
 
-    <div id="config-banner" class="config-banner" role="status" style="display:none;"></div>
+    <div class="booking-shell">
+      <div id="config-banner" class="config-banner" role="status" style="display:none;"></div>
 
-    <div id="resource-selector" class="resource-selector" role="tablist" aria-label="Select room or equipment"></div>
-
-    <div class="booking-grid">
-      <!-- Column 1: Calendar -->
-      <section class="glass-card booking-panel" aria-label="Select date">
-        <div class="booking-col-head">
-          <h2>01 &middot; Date</h2>
-          <span class="tz-label">IST (UTC+5:30)</span>
-        </div>
-        <div class="cal-nav">
-          <button id="cal-prev" class="cal-arrow" type="button" aria-label="Previous month">&#8249;</button>
-          <span id="cal-month-label" class="cal-month-label"></span>
-          <button id="cal-next" class="cal-arrow" type="button" aria-label="Next month">&#8250;</button>
-        </div>
-        <div class="cal-weekdays" aria-hidden="true">
-          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-        </div>
-        <div id="cal-days" class="cal-days"></div>
-        <div class="cal-legend">
-          <span><span class="legend-dot" style="background:var(--cyan);"></span>Open weekday</span>
-          <span><span class="legend-dot" style="background:var(--violet);"></span>Selected</span>
-        </div>
-      </section>
-
-      <!-- Column 2: Time Slots -->
-      <section class="glass-card booking-panel" aria-label="Select time slot">
-        <div class="booking-col-head">
-          <h2>02 &middot; Time Slot</h2>
-          <span class="tz-label" id="tz-full-label">India Standard Time</span>
-        </div>
-        <p id="slots-date-label" class="slots-date-label">Select a date to view slots.</p>
-        <div id="slots-container" class="slots-grid"></div>
-      </section>
-
-      <!-- Column 3: Service Summary & Request Form -->
-      <section class="glass-card booking-panel" aria-label="Service details and booking form">
-        <div class="booking-col-head">
-          <h2>03 &middot; Request</h2>
-          <span class="tz-label">Manual Approval</span>
-        </div>
-
-        <div id="booking-summary-card" class="booking-summary-card"></div>
-
-        <form id="booking-form" class="booking-form" novalidate>
-          <div class="form-field">
-            <label for="req-name">Full Name *</label>
-            <input id="req-name" name="name" type="text" required placeholder="e.g. Ananya Nair" autocomplete="name" />
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="req-email">Email *</label>
-              <input id="req-email" name="email" type="email" required placeholder="name@institution.edu" autocomplete="email" />
+      <!-- Unified Single Booking Form Card -->
+      <form id="booking-form" class="glass-card unified-booking-form" novalidate>
+        <!-- Step 1: Room / Equipment -->
+        <div class="form-step">
+          <div class="form-step-head">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Select Room or Equipment</h2>
+              <p>Free entry with prior coordinator approval</p>
             </div>
-            <div class="form-field">
-              <label for="req-phone">Phone *</label>
-              <input id="req-phone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX" autocomplete="tel" />
+          </div>
+          <div id="resource-selector" class="resource-selector" role="tablist" aria-label="Select room or equipment" style="margin-bottom:16px;"></div>
+          <div id="booking-summary-card" class="booking-summary-strip"></div>
+        </div>
+
+        <hr class="form-divider" />
+
+        <!-- Step 2: Date & Time Side-by-Side Inside the Same Form -->
+        <div class="form-step">
+          <div class="form-step-head">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Choose Date &amp; Time Slot</h2>
+              <p>India Standard Time (IST) &middot; Mon–Fri 2-hour sessions or Custom Time</p>
             </div>
           </div>
 
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="req-org">School / Institution / Dept *</label>
-              <input id="req-org" name="institution" type="text" required placeholder="e.g. IISER TVM / GVHSS Vithura" />
+          <div class="datetime-split">
+            <div class="datetime-box">
+              <div class="cal-nav">
+                <button id="cal-prev" class="cal-arrow" type="button" aria-label="Previous month">&#8249;</button>
+                <span id="cal-month-label" class="cal-month-label"></span>
+                <button id="cal-next" class="cal-arrow" type="button" aria-label="Next month">&#8250;</button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div id="cal-days" class="cal-days"></div>
+              <div class="cal-legend">
+                <span><span class="legend-dot" style="background:var(--cyan);"></span>Open weekday</span>
+                <span><span class="legend-dot" style="background:var(--violet);"></span>Selected</span>
+              </div>
             </div>
-            <div class="form-field">
-              <label for="req-size">Group Size *</label>
-              <input id="req-size" name="groupSize" type="number" min="1" max="40" value="1" required />
+
+            <div class="datetime-box">
+              <p id="slots-date-label" class="slots-date-label">Select a date to view slots.</p>
+              <div id="slots-container" class="slots-grid"></div>
             </div>
           </div>
 
-          <div class="form-field">
-            <label for="req-notes">Purpose / Equipment Requirements</label>
-            <textarea id="req-notes" name="notes" rows="3" placeholder="Mention specific apparatus, experiments, refreshments, or teacher session requests..."></textarea>
+          <div id="selected-slot-banner" class="selected-slot-banner">
+            <strong>Selected Slot:</strong> <span id="selected-slot-text">Choose a time slot above</span>
+          </div>
+        </div>
+
+        <hr class="form-divider" />
+
+        <!-- Step 3: Visitor Details & Submit -->
+        <div class="form-step">
+          <div class="form-step-head">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Your Details &amp; Submit Request</h2>
+              <p>Approved slots automatically send a Google Calendar invite to your email</p>
+            </div>
           </div>
 
-          <button id="submit-booking-btn" class="btn-primary" type="submit" disabled style="width:100%;">
-            Select a Time Slot to Request
-          </button>
+          <div class="booking-form-fields">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="req-name">Full Name *</label>
+                <input id="req-name" name="name" type="text" required placeholder="e.g. Ananya Nair" autocomplete="name" />
+              </div>
+              <div class="form-field">
+                <label for="req-email">Email *</label>
+                <input id="req-email" name="email" type="email" required placeholder="name@institution.edu" autocomplete="email" />
+              </div>
+            </div>
 
-          <div id="booking-feedback" class="booking-feedback" role="alert"></div>
-        </form>
-      </section>
+            <div class="form-row-3">
+              <div class="form-field">
+                <label for="req-phone">Phone *</label>
+                <input id="req-phone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX" autocomplete="tel" />
+              </div>
+              <div class="form-field">
+                <label for="req-org">School / Institution / Dept *</label>
+                <input id="req-org" name="institution" type="text" required placeholder="e.g. IISER TVM / GVHSS Vithura" />
+              </div>
+              <div class="form-field">
+                <label for="req-size">Group Size *</label>
+                <input id="req-size" name="groupSize" type="number" min="1" max="40" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="req-notes">Purpose / Equipment Requirements</label>
+              <textarea id="req-notes" name="notes" rows="3" placeholder="Mention specific apparatus, experiments, refreshments, or teacher session requests..."></textarea>
+            </div>
+
+            <div class="submit-row">
+              <button id="submit-booking-btn" class="btn-primary submit-main-btn" type="submit" disabled>
+                Select a Time Slot to Request
+              </button>
+            </div>
+
+            <div id="booking-feedback" class="booking-feedback" role="alert"></div>
+          </div>
+        </div>
+      </form>
     </div>
   </main>
 
@@ -140,8 +167,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=4"></script>
-  <script src="assets/js/common.js?v=4"></script>
-  <script src="assets/js/booking.js?v=4"></script>
+  <script src="assets/js/config.js?v=5"></script>
+  <script src="assets/js/common.js?v=5"></script>
+  <script src="assets/js/booking.js?v=5"></script>
 </body>
 </html>

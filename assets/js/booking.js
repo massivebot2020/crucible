@@ -216,16 +216,23 @@
       }
     }
 
+    const selectedTextEl = document.getElementById('selected-slot-text');
+    const selectedBannerEl = document.getElementById('selected-slot-banner');
+    if (selectedTextEl) selectedTextEl.textContent = slotText;
+    if (selectedBannerEl) {
+      selectedBannerEl.classList.toggle('ready', Boolean(selectedSlot && isValidCustom));
+    }
+
     summaryCardEl.innerHTML = `
-      <span class="resource-badge">${r.category}</span>
-      <h3>${r.name}</h3>
-      <p class="summary-tagline">${r.description}</p>
-      <div class="summary-kv">
-        <div><strong>Selected Slot:</strong> ${slotText}</div>
-        <div><strong>Session Length:</strong> ${getEffectiveDurationMin()} min${r.bufferMin ? ` + ${r.bufferMin} min prep buffer` : ''}</div>
-        <div><strong>Max Group Size:</strong> Up to ${r.maxGroupSize} visitors</div>
-        <div><strong>Approval:</strong> Manual coordinator review &rarr; Google Calendar sync</div>
-        <div><strong>Location:</strong> ${siteMeta.location}</div>
+      <div class="summary-strip-main">
+        <span class="resource-badge" style="margin-bottom:0;">${r.category}</span>
+        <strong>${r.name}</strong>
+        <span class="summary-strip-desc">${r.description}</span>
+      </div>
+      <div class="summary-strip-chips">
+        <span>Max ${r.maxGroupSize} visitors</span>
+        <span>${getEffectiveDurationMin()} min${r.bufferMin ? ` + ${r.bufferMin}m prep` : ''}</span>
+        <span>Manual Approval &rarr; Google Calendar</span>
       </div>
     `;
 
