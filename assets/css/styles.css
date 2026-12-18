@@ -4,26 +4,26 @@
    ========================================================================== */
 
 :root {
-  --bg: #06070c;
-  --bg-elevated: #0c0e18;
-  --glass: rgba(16, 19, 34, 0.68);
-  --glass-strong: rgba(20, 24, 43, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-border-hover: rgba(139, 116, 255, 0.45);
-  --ink: #f6f7fb;
-  --text: #dde0ec;
-  --muted: #989eb6;
-  --violet: #8b74ff;
-  --violet-deep: #5c45d6;
-  --cyan: #38d9ff;
-  --gold: #f2b866;
-  --gold-soft: rgba(242, 184, 102, 0.16);
+  --bg: #11162a;
+  --bg-elevated: #18203a;
+  --glass: rgba(28, 37, 68, 0.72);
+  --glass-strong: rgba(34, 44, 80, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-hover: rgba(157, 136, 255, 0.62);
+  --ink: #ffffff;
+  --text: #eef1fb;
+  --muted: #c0c8e2;
+  --violet: #9d88ff;
+  --violet-deep: #6b54e8;
+  --cyan: #5ce1ff;
+  --gold: #ffd07b;
+  --gold-soft: rgba(255, 208, 123, 0.20);
   --success: #34d399;
-  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-bg: rgba(16, 185, 129, 0.18);
   --warning: #fbbf24;
-  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-bg: rgba(245, 158, 11, 0.18);
   --danger: #f87171;
-  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-bg: rgba(239, 68, 68, 0.18);
 
   --font-display: 'Space Grotesk', 'Wix Madefor Display', sans-serif;
   --font-body: 'Plus Jakarta Sans', 'Wix Madefor Text', sans-serif;
@@ -54,9 +54,9 @@ body {
   line-height: 1.6;
   color: var(--text);
   background:
-    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(112, 86, 240, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(56, 217, 255, 0.10), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(242, 184, 102, 0.08), transparent 60%),
+    radial-gradient(ellipse 85% 55% at 15% 0%, rgba(140, 116, 255, 0.30), transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 10%, rgba(76, 220, 255, 0.22), transparent 58%),
+    radial-gradient(ellipse 75% 55% at 50% 100%, rgba(255, 204, 115, 0.16), transparent 62%),
     var(--bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
@@ -174,8 +174,8 @@ button {
   margin: 0 auto;
   padding: 10px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(11, 13, 24, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(22, 29, 56, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
@@ -685,15 +685,31 @@ button {
   object-fit: cover;
 }
 
-/* 3-Tab Media Hub */
+/* 3-Tab Media Hub (Compact 50% scale) */
+.media-hub-compact {
+  padding-block: 36px;
+}
+
+.media-hub-compact .section-head {
+  margin-bottom: 18px;
+}
+
+.media-hub-compact .section-title {
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.media-hub-body {
+  max-width: 640px;
+}
+
 .tabs-bar {
   display: inline-flex;
-  gap: 8px;
-  padding: 6px;
+  gap: 6px;
+  padding: 5px;
   border-radius: var(--radius-pill);
-  background: rgba(16, 19, 34, 0.78);
+  background: rgba(28, 37, 68, 0.82);
   border: 1px solid var(--glass-border);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
 }
 
@@ -702,10 +718,10 @@ button {
   background: transparent;
   color: var(--muted);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 11px 22px;
+  letter-spacing: 0.03em;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
   transition: all 0.18s ease;
 }
@@ -717,7 +733,7 @@ button {
 .tab-btn.active {
   background: linear-gradient(135deg, var(--violet), var(--violet-deep));
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(139, 116, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(157, 136, 255, 0.4);
 }
 
 .tab-panel {
@@ -728,21 +744,26 @@ button {
   display: block;
 }
 
+.media-hub-body .video-stage {
+  padding: 10px;
+  border-radius: var(--radius-md);
+}
+
 .blog-preview-card {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 200px 1fr;
   text-decoration: none;
 }
 
 .blog-preview-card img {
   width: 100%;
   height: 100%;
-  min-height: 250px;
+  min-height: 165px;
   object-fit: cover;
 }
 
 .blog-preview-body {
-  padding: 32px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -750,22 +771,23 @@ button {
 
 .blog-meta {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--gold);
   letter-spacing: 0.06em;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .blog-preview-body h3 {
   font-family: var(--font-display);
-  font-size: 28px;
-  margin: 0 0 10px;
+  font-size: 21px;
+  margin: 0 0 6px;
   color: var(--ink);
 }
 
 .blog-preview-body p {
   color: var(--muted);
-  margin: 0 0 22px;
+  font-size: 14px;
+  margin: 0 0 14px;
 }
 
 /* Team Accordion */
@@ -1487,7 +1509,7 @@ button {
 .datetime-box {
   padding: 20px;
   border-radius: var(--radius-md);
-  background: rgba(6, 8, 16, 0.52);
+  background: rgba(16, 22, 44, 0.62);
   border: 1px solid var(--glass-border);
 }
 
@@ -1829,12 +1851,12 @@ button {
 .form-field textarea {
   width: 100%;
   padding: 10px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 14.5px;
   color: var(--ink);
-  background: rgba(6, 8, 16, 0.72);
+  background: rgba(14, 20, 42, 0.78);
 }
 
 .form-field input:focus,
@@ -1936,7 +1958,7 @@ button {
   padding: 36px clamp(44px, 7vw, 112px) 44px;
   border-top: 1px solid var(--glass-border);
   text-align: center;
-  background: rgba(6, 7, 12, 0.72);
+  background: rgba(16, 22, 42, 0.84);
 }
 
 .footer-text {
@@ -2091,7 +2113,7 @@ button {
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: radial-gradient(ellipse 95% 75% at 50% 42%, rgba(6, 7, 12, 0.42), rgba(6, 7, 12, 0.76) 72%, rgba(6, 7, 12, 0.92) 100%);
+    background: radial-gradient(ellipse 95% 75% at 50% 42%, rgba(17, 22, 42, 0.34), rgba(17, 22, 42, 0.66) 72%, rgba(17, 22, 42, 0.86) 100%);
   }
   .horizon-split,
   .team-layout,

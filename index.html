@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=6" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=7" />
 </head>
 <body>
   <header class="site-header">
@@ -122,8 +122,8 @@
 
     <hr class="prism-divider" />
 
-    <!-- 3-Tab Media Hub -->
-    <section class="container section-pad reveal" data-tabs aria-labelledby="media-hub-heading">
+    <!-- 3-Tab Media Hub (Compact) -->
+    <section class="container section-pad media-hub-compact reveal" data-tabs aria-labelledby="media-hub-heading">
       <div class="section-head">
         <span class="eyebrow">Curated Media</span>
         <h2 id="media-hub-heading" class="section-title">Stories, Demos &amp; Lectures</h2>
@@ -135,39 +135,41 @@
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="youtube">YouTube Playlist</button>
       </div>
 
-      <div class="tab-panel" role="tabpanel" data-tab-panel="blogs">
-        <a class="glass-card blog-preview-card" href="blog.html" data-tilt data-tilt-max="4">
-          <img src="assets/img/blog/sn-bose.jpg" alt="Satyendra Nath Bose" />
-          <div class="blog-preview-body">
-            <div class="blog-meta">CRUCIBLE &middot; APR 29, 2025 &middot; 2 MIN READ</div>
-            <h3>Satyendra Nath Bose</h3>
-            <p>In this Indian Scientist Blog Series we are covering Satyendra Nath Bose and his groundbreaking contribution to Physics.</p>
-            <span class="btn-primary" style="align-self:flex-start; padding:10px 20px; font-size:14px;">Read Full Story &rarr;</span>
+      <div class="media-hub-body">
+        <div class="tab-panel" role="tabpanel" data-tab-panel="blogs">
+          <a class="glass-card blog-preview-card" href="blog.html" data-tilt data-tilt-max="4">
+            <img src="assets/img/blog/sn-bose.jpg" alt="Satyendra Nath Bose" />
+            <div class="blog-preview-body">
+              <div class="blog-meta">CRUCIBLE &middot; APR 29, 2025 &middot; 2 MIN READ</div>
+              <h3>Satyendra Nath Bose</h3>
+              <p>In this Indian Scientist Blog Series we are covering Satyendra Nath Bose and his groundbreaking contribution to Physics.</p>
+              <span class="btn-primary" style="align-self:flex-start; padding:8px 16px; font-size:13px;">Read Full Story &rarr;</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="tab-panel active" role="tabpanel" data-tab-panel="videos">
+          <div class="glass-card video-stage">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/video/crucible-showcase.mp4" type="video/mp4" />
+            </video>
           </div>
-        </a>
-      </div>
-
-      <div class="tab-panel active" role="tabpanel" data-tab-panel="videos">
-        <div class="glass-card video-stage">
-          <video controls preload="metadata" playsinline>
-            <source src="assets/video/crucible-showcase.mp4" type="video/mp4" />
-          </video>
         </div>
-      </div>
 
-      <div class="tab-panel" role="tabpanel" data-tab-panel="youtube">
-        <div class="glass-card video-stage">
-          <iframe
-            src="https://www.youtube.com/embed/videoseries?si=07XkLjkJNklctbKJ&list=PL-NsTPbjEQgZZ0z06u4cXSHmjzjbP-eiK"
-            title="Crucible Science Exploratorium IISER TVM YouTube Playlist"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+        <div class="tab-panel" role="tabpanel" data-tab-panel="youtube">
+          <div class="glass-card video-stage">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?si=07XkLjkJNklctbKJ&list=PL-NsTPbjEQgZZ0z06u4cXSHmjzjbP-eiK"
+              title="Crucible Science Exploratorium IISER TVM YouTube Playlist"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p style="margin-top:10px; font-size:13px; color:var(--muted);">
+            Subscribe on <a href="https://www.youtube.com/@Crucible_IISERTVM" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">Crucible: Science Exploratorium IISER TVM (@Crucible_IISERTVM)</a>
+          </p>
         </div>
-        <p style="margin-top:14px; font-size:14px; color:var(--muted);">
-          Subscribe on <a href="https://www.youtube.com/@Crucible_IISERTVM" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">Crucible: Science Exploratorium IISER TVM (@Crucible_IISERTVM)</a>
-        </p>
       </div>
     </section>
 
