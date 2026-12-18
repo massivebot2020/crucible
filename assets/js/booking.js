@@ -145,12 +145,12 @@
     if (IS_LIVE) {
       bannerEl.className = 'config-banner live';
       bannerEl.innerHTML = `
-        <span><strong>Live Google Calendar Sync Active:</strong> Real-time slot availability is synced with <code>${cfg.APPROVER_EMAIL || 'crucible@iisertvm.ac.in'}</code>. Approved bookings automatically send a calendar invite.</span>
+        <span><strong>Live Google Calendar Sync Active:</strong> Real-time slot availability is synced with Crucible's booking calendar. Approved bookings automatically send a Google Calendar invite.</span>
       `;
     } else {
       bannerEl.className = 'config-banner';
       bannerEl.innerHTML = `
-        <span><strong>Preview Mode:</strong> Calendar &amp; slot picker are ready. To activate live Google Calendar sync and approval emails, deploy <code>backend/Code.gs</code> under <code>crucible@iisertvm.ac.in</code> and paste the Web App URL into <code>assets/js/config.js</code>.</span>
+        <span><strong>Preview Mode:</strong> Calendar &amp; slot picker are ready. To activate live Google Calendar sync and approval emails, deploy <code>backend/Code.gs</code> under <code>crucible.booking@gmail.com</code> and paste the Web App URL into <code>assets/js/config.js</code>.</span>
       `;
     }
   }
@@ -197,7 +197,7 @@
         <div><strong>Selected Slot:</strong> ${slotText}</div>
         <div><strong>Duration:</strong> ${r.durationMin} min${r.bufferMin ? ` + ${r.bufferMin} min turnaround buffer` : ''}</div>
         <div><strong>Max Group Size:</strong> Up to ${r.maxGroupSize} visitors</div>
-        <div><strong>Approval:</strong> Manual review by ${siteMeta.contactEmail} &rarr; Google Calendar sync</div>
+        <div><strong>Approval:</strong> Manual coordinator review &rarr; Google Calendar sync</div>
         <div><strong>Location:</strong> ${siteMeta.location}</div>
       </div>
     `;
@@ -487,7 +487,7 @@
       showFeedback(
         'success',
         `<strong>Booking Request Received (Ref: ${result.bookingId})</strong><br/>` +
-        `Your request for <strong>${activeResource.name}</strong> on <strong>${formatPrettyDate(selectedDateStr)}</strong> at <strong>${bookedLabel} IST</strong> has been sent to <strong>${siteMeta.contactEmail}</strong> for manual approval.<br/>` +
+        `Your request for <strong>${activeResource.name}</strong> on <strong>${formatPrettyDate(selectedDateStr)}</strong> at <strong>${bookedLabel} IST</strong> has been sent to the Crucible coordinator for manual approval.<br/>` +
         `Once approved, you will automatically receive a confirmation email and a Google Calendar invitation.`
       );
     } catch (err) {

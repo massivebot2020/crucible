@@ -20,7 +20,8 @@
 // ---------------------------------------------------------------------------
 const CONFIG = {
   TIMEZONE: 'Asia/Kolkata',
-  APPROVER_EMAIL: 'crucible@iisertvm.ac.in',
+  APPROVER_EMAIL: 'crucible.booking@gmail.com',
+  PUBLIC_CONTACT_EMAIL: 'crucible@iisertvm.ac.in',
   SENDER_NAME: 'Crucible Science Exploratorium — IISER TVM',
   LOCATION: 'Crucible Science Exploratorium, IISER Thiruvananthapuram, Vithura Campus',
   SHEET_NAME: 'Bookings',
@@ -559,10 +560,10 @@ function sendRequesterPendingEmail_(bookingId, resourceName, dateStr, startTime,
     'Requested Slot: ' + dateStr + ', ' + startTime + ' – ' + endTime + ' IST\n' +
     'Status: PENDING MANUAL APPROVAL\n\n' +
     'Our coordinator will review your request shortly. Once approved, you will receive a confirmation email along with a Google Calendar invite.\n\n' +
-    'For urgent queries, write to ' + CONFIG.APPROVER_EMAIL + '.\n\n' +
+    'For urgent queries, write to ' + CONFIG.PUBLIC_CONTACT_EMAIL + '.\n\n' +
     'Warm regards,\n' + CONFIG.SENDER_NAME;
 
-  MailApp.sendEmail({ to: email, subject: subject, body: body, name: CONFIG.SENDER_NAME, replyTo: CONFIG.APPROVER_EMAIL });
+  MailApp.sendEmail({ to: email, subject: subject, body: body, name: CONFIG.SENDER_NAME, replyTo: CONFIG.PUBLIC_CONTACT_EMAIL });
 }
 
 function sendApproverDecisionEmail_(b) {
@@ -614,7 +615,7 @@ function sendRequesterApprovedEmail_(b) {
     'Please arrive 10 minutes before your scheduled slot and follow all lab safety instructions.\n\n' +
     'Warm regards,\n' + CONFIG.SENDER_NAME;
 
-  MailApp.sendEmail({ to: b.email, subject: subject, body: body, name: CONFIG.SENDER_NAME, replyTo: CONFIG.APPROVER_EMAIL });
+  MailApp.sendEmail({ to: b.email, subject: subject, body: body, name: CONFIG.SENDER_NAME, replyTo: CONFIG.PUBLIC_CONTACT_EMAIL });
 }
 
 function sendRequesterRejectedEmail_(b, reason) {
@@ -624,10 +625,10 @@ function sendRequesterRejectedEmail_(b, reason) {
     'Thank you for your interest in visiting Crucible at IISER Thiruvananthapuram.\n' +
     'Unfortunately, we are unable to confirm your requested slot for ' + b.resourceName + ' on ' + b.date + ' at ' + b.startTime + ' IST.\n' +
     (reason ? '\nNote from coordinator: ' + reason + '\n' : '') +
-    '\nPlease feel free to request an alternate date/time on our website or write to ' + CONFIG.APPROVER_EMAIL + '.\n\n' +
+    '\nPlease feel free to request an alternate date/time on our website or write to ' + CONFIG.PUBLIC_CONTACT_EMAIL + '.\n\n' +
     'Warm regards,\n' + CONFIG.SENDER_NAME;
 
-  MailApp.sendEmail({ to: b.email, subject: subject, body: body, name: CONFIG.SENDER_NAME, replyTo: CONFIG.APPROVER_EMAIL });
+  MailApp.sendEmail({ to: b.email, subject: subject, body: body, name: CONFIG.SENDER_NAME, replyTo: CONFIG.PUBLIC_CONTACT_EMAIL });
 }
 
 // ---------------------------------------------------------------------------
