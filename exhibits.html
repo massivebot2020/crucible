@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exhibits | Crucible — IISER TVM</title>
-  <meta name="description" content="Explore hands-on experiments, fundamental principles demonstrations, and tinkering lab exhibits at Crucible Science Exploratorium, IISER TVM." />
+  <meta name="description" content="Explore 16 hands-on experiments, fundamental principles demonstrations, and tinkering lab exhibits at Crucible Science Exploratorium, IISER TVM." />
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate"><img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" /></span>
+        <span class="brand-wordmark"><strong>CRUCIBLE</strong><span>IISER TVM</span></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -24,42 +25,46 @@
         <a class="nav-pill" href="gallery.html">Gallery</a>
         <a class="nav-pill" href="outreach.html">Public Outreach</a>
         <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate"><img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" /></span>
       </a>
     </div>
   </header>
 
   <main>
-    <section class="exhibits-banner" aria-label="Exhibit categories">
-      <video class="exhibits-banner-video" autoplay muted loop playsinline poster="assets/img/posters/exhibits-banner.jpg" aria-hidden="true">
-        <source src="assets/video/exhibits-banner.mp4" type="video/mp4" />
-      </video>
+    <section class="container page-hero">
+      <span class="eyebrow"><span class="pulse-dot"></span> Interactive Catalog</span>
+      <h1 class="section-title">Crucible Exhibits</h1>
+      <p class="section-subtitle">Filter by discipline below or browse all 16 live setups across optics, rotational mechanics, chemistry, graph theory, and the Tinkering Lab.</p>
+
       <div class="category-cards">
-        <button class="cat-card c1" type="button" data-category-filter="Hands-on Experiments">
-          Hands-on<br />Experiments
+        <button class="glass-card cat-card" type="button" data-tilt data-tilt-max="7" data-category-filter="Hands-on Experiments">
+          <span class="cat-index">ZONE 01</span>
+          <span>Hands-on Experiments</span>
         </button>
-        <button class="cat-card c2" type="button" data-category-filter="Fundamental Principles Demonstrations">
-          Fundamental<br />Principles<br />Demonstrations
+        <button class="glass-card cat-card" type="button" data-tilt data-tilt-max="7" data-category-filter="Fundamental Principles Demonstrations">
+          <span class="cat-index">ZONE 02</span>
+          <span>Fundamental Principles Demonstrations</span>
         </button>
-        <button class="cat-card c3" type="button" data-category-filter="Tinkering Lab">
-          Tinkering Lab
+        <button class="glass-card cat-card" type="button" data-tilt data-tilt-max="7" data-category-filter="Tinkering Lab">
+          <span class="cat-index">ZONE 03</span>
+          <span>Tinkering Lab</span>
         </button>
-        <button class="cat-card c4" type="button" data-category-filter="Fauna of IISER Thiruvananthapuram">
-          Fauna of IISER<br />Thiruvananthapuram
+        <button class="glass-card cat-card" type="button" data-tilt data-tilt-max="7" data-category-filter="Fauna of IISER Thiruvananthapuram">
+          <span class="cat-index">ZONE 04</span>
+          <span>Fauna of IISER Thiruvananthapuram</span>
         </button>
       </div>
     </section>
 
-    <section class="exhibits-list-section container">
+    <section class="container section-pad" style="padding-top:20px;">
       <div class="exhibits-header-row">
-        <h1 id="exhibits-list-heading" class="section-title">Exhibit List</h1>
-        <button id="filter-reset-btn" class="filter-reset-btn" type="button">&times; Show all exhibits</button>
+        <h2 id="exhibits-list-heading" class="section-title" style="font-size:clamp(24px,2.8vw,34px);">All Interactive Exhibits</h2>
+        <button id="filter-reset-btn" class="filter-reset-btn" type="button">&times; Reset filter</button>
       </div>
-      <div class="exhibits-frame">
-        <div id="exhibits-grid" class="exhibits-grid"></div>
-      </div>
+      <div id="exhibits-grid" class="exhibits-grid"></div>
     </section>
   </main>
 
@@ -70,12 +75,13 @@
     <div class="footer-links">
       <a href="booking.html">Book a Slot</a>
       <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>
 
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/tilt3d.js"></script>
   <script src="assets/js/exhibits.js"></script>
 </body>
 </html>

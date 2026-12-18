@@ -4,18 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crucible | The Science Exploratorium | IISER TVM</title>
-  <meta name="description" content="Crucible — The Science Exploratorium at IISER Thiruvananthapuram. Explore, Engage, Inspire through hands-on science exhibits, demonstrations, and tinkering lab sessions." />
+  <meta name="description" content="Crucible — The Science Exploratorium at IISER Thiruvananthapuram. Interactive hands-on exhibits, physics & chemistry demonstrations, tinkering lab, and equipment room bookings." />
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:wght@400;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate">
+          <img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" />
+        </span>
+        <span class="brand-wordmark">
+          <strong>CRUCIBLE</strong>
+          <span>IISER TVM</span>
+        </span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -24,85 +30,142 @@
         <a class="nav-pill" href="gallery.html">Gallery</a>
         <a class="nav-pill" href="outreach.html">Public Outreach</a>
         <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate">
+          <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+        </span>
       </a>
     </div>
   </header>
 
   <main>
-    <!-- Hero Banner -->
-    <section class="hero-banner">
-      <video class="hero-bg-video" autoplay muted loop playsinline poster="assets/img/posters/hero-waves.jpg" aria-hidden="true">
-        <source src="assets/video/hero-waves.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-content">
-        <h2 class="hero-title">Crucible</h2>
-        <p class="hero-subtitle">A Science Exploratorium</p>
-        <h1 class="hero-masked-tagline">EXPLORE ENGAGE INSPIRE</h1>
+    <!-- Interactive 3D Scientific Hero -->
+    <section class="hero-3d" aria-label="Crucible interactive 3D hero">
+      <canvas id="crucible-3d-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-3d-content">
+          <span class="eyebrow"><span class="pulse-dot"></span> IISER Thiruvananthapuram &middot; Vithura</span>
+          <h1 class="hero-3d-title">Crucible</h1>
+          <p class="hero-3d-kicker">A Science Exploratorium</p>
+          <p class="hero-3d-tagline">EXPLORE &middot; ENGAGE &middot; INSPIRE</p>
+          <p class="hero-3d-lead">
+            Igniting scientific curiosity through live optics, rotational dynamics, molecular models, and hands-on tinkering sessions at the foothills of the Western Ghats.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="booking.html">Book Equipment &amp; Room Slot</a>
+            <a class="btn-glass" href="exhibits.html">Explore 16 Exhibits &rarr;</a>
+          </div>
+          <div class="scene-controls" role="group" aria-label="3D physics model selector">
+            <button class="scene-btn active" type="button" data-scene-mode="lattice" aria-pressed="true">01 &middot; Quantum Lattice</button>
+            <button class="scene-btn" type="button" data-scene-mode="gyroscope" aria-pressed="false">02 &middot; Gyroscope</button>
+            <button class="scene-btn" type="button" data-scene-mode="chladni" aria-pressed="false">03 &middot; Chladni Waves</button>
+          </div>
+          <div class="scene-hint">DRAG SCULPTURE TO ORBIT IN 3D &middot; MOVE CURSOR FOR PARALLAX</div>
+        </div>
       </div>
     </section>
 
-    <!-- Full-Width Showcase Video -->
-    <section class="showcase-video-band" aria-label="Crucible showcase video">
-      <div class="showcase-video-wrap">
-        <video class="showcase-video" controls preload="metadata" playsinline>
+    <!-- 3D Depth Metrics Strip -->
+    <section class="container metrics-strip reveal" aria-label="Exploratorium highlights">
+      <div class="glass-card metric-card" data-tilt data-tilt-max="6">
+        <div class="metric-val">16<span>+</span></div>
+        <div class="metric-label">Interactive Exhibits</div>
+      </div>
+      <div class="glass-card metric-card" data-tilt data-tilt-max="6">
+        <div class="metric-val">03</div>
+        <div class="metric-label">Bookable Rooms &amp; Labs</div>
+      </div>
+      <div class="glass-card metric-card" data-tilt data-tilt-max="6">
+        <div class="metric-val">38</div>
+        <div class="metric-label">Faculty &amp; Student Team</div>
+      </div>
+      <div class="glass-card metric-card" data-tilt data-tilt-max="6">
+        <div class="metric-val">Free</div>
+        <div class="metric-label">Prior Slot Approval</div>
+      </div>
+    </section>
+
+    <hr class="prism-divider" />
+
+    <!-- Showcase Film Stage -->
+    <section class="container section-pad reveal" aria-labelledby="showcase-heading">
+      <div class="section-head">
+        <span class="eyebrow">Inside the Exploratorium</span>
+        <h2 id="showcase-heading" class="section-title">Science in Motion</h2>
+        <p class="section-subtitle">Step inside Crucible's live demonstrations—where laser rays, magnetic levitation, and standing waves bring textbook laws to life.</p>
+      </div>
+      <div class="glass-card video-stage" data-tilt data-tilt-max="3">
+        <video controls preload="metadata" playsinline poster="assets/img/posters/hero-waves.jpg">
           <source src="assets/video/crucible-showcase.mp4" type="video/mp4" />
-          Your browser does not support HTML5 video playback.
         </video>
       </div>
     </section>
 
     <!-- Exhibit Strip Carousel -->
-    <section class="carousel-shell" aria-label="Exhibit photo strip">
-      <button class="carousel-btn prev" type="button" aria-label="Scroll exhibits left">&#8249;</button>
-      <div id="home-strip-track" class="carousel-track"></div>
-      <button class="carousel-btn next" type="button" aria-label="Scroll exhibits right">&#8250;</button>
+    <section class="container section-pad reveal" style="padding-top:12px;" aria-label="Exhibit strip gallery">
+      <div class="carousel-shell">
+        <button class="carousel-btn prev" type="button" aria-label="Scroll exhibits left">&#8249;</button>
+        <div id="home-strip-track" class="carousel-track"></div>
+        <button class="carousel-btn next" type="button" aria-label="Scroll exhibits right">&#8250;</button>
+      </div>
     </section>
 
-    <!-- Torn-Paper Lavender Divider & Crucible Horizon -->
-    <section aria-labelledby="horizon-heading">
-      <div class="horizon-divider">
-        <h2 id="horizon-heading" class="horizon-heading">Crucible Horizon</h2>
+    <hr class="prism-divider" />
+
+    <!-- Crucible Horizon -->
+    <section class="container section-pad reveal" aria-labelledby="horizon-heading">
+      <div class="section-head">
+        <span class="eyebrow">Our Mission</span>
+        <h2 id="horizon-heading" class="section-title">Crucible Horizon</h2>
       </div>
       <div class="horizon-split">
-        <div class="horizon-mission">
+        <div class="glass-card horizon-mission" data-tilt data-tilt-max="5">
           <p>Crucible was established to ignite scientific curiosity in the minds of future leaders.</p>
           <p>We invite you to visit, explore, and discover through hands-on experiences. There are many ways to get involved with Crucible: whether by stopping by for an engaging session, supporting our mission through donations, or simply helping spread the word.</p>
-          <a class="btn-dark btn-pill" href="booking.html" style="margin-top:8px;">Book a Room or Equipment Slot</a>
+          <div style="margin-top:10px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn-primary" href="booking.html">Request a Slot</a>
+            <a class="btn-glass" href="visit.html">Visitor Guide</a>
+          </div>
         </div>
         <div class="carousel-shell">
-          <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="carousel-btn prev" type="button" aria-label="Previous event photo">&#8249;</button>
           <div id="horizon-track" class="carousel-track"></div>
-          <button class="carousel-btn next" type="button" aria-label="Next photo">&#8250;</button>
+          <button class="carousel-btn next" type="button" aria-label="Next event photo">&#8250;</button>
         </div>
       </div>
     </section>
 
+    <hr class="prism-divider" />
+
     <!-- 3-Tab Media Hub -->
-    <section class="media-hub" data-tabs aria-label="Crucible media hub">
+    <section class="container section-pad reveal" data-tabs aria-labelledby="media-hub-heading">
+      <div class="section-head">
+        <span class="eyebrow">Curated Media</span>
+        <h2 id="media-hub-heading" class="section-title">Stories, Demos &amp; Lectures</h2>
+      </div>
+
       <div class="tabs-bar" role="tablist">
-        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="blogs">SCIENCE BLOGS</button>
-        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab-target="videos">POPULAR SCIENCE VIDEOS</button>
-        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="youtube">YouTube PLAYLIST</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="blogs">Science Blogs</button>
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab-target="videos">Popular Science Videos</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="youtube">YouTube Playlist</button>
       </div>
 
       <div class="tab-panel" role="tabpanel" data-tab-panel="blogs">
-        <a class="blog-preview-card" href="blog.html">
+        <a class="glass-card blog-preview-card" href="blog.html" data-tilt data-tilt-max="4">
           <img src="assets/img/blog/sn-bose.jpg" alt="Satyendra Nath Bose" />
           <div class="blog-preview-body">
-            <div class="blog-meta">Crucible &middot; Apr 29, 2025 &middot; 2 min read</div>
+            <div class="blog-meta">CRUCIBLE &middot; APR 29, 2025 &middot; 2 MIN READ</div>
             <h3>Satyendra Nath Bose</h3>
-            <p>In this Indian Scientist Blog Series we are covering Satyendra Nath Bose and his contribution to Physics.</p>
-            <span class="btn-dark" style="align-self:flex-start;">Read Article</span>
+            <p>In this Indian Scientist Blog Series we are covering Satyendra Nath Bose and his groundbreaking contribution to Physics.</p>
+            <span class="btn-primary" style="align-self:flex-start; padding:10px 20px; font-size:14px;">Read Full Story &rarr;</span>
           </div>
         </a>
       </div>
 
       <div class="tab-panel active" role="tabpanel" data-tab-panel="videos">
-        <div class="video-embed-frame">
+        <div class="glass-card video-stage">
           <video controls preload="metadata" playsinline>
             <source src="assets/video/crucible-showcase.mp4" type="video/mp4" />
           </video>
@@ -110,7 +173,7 @@
       </div>
 
       <div class="tab-panel" role="tabpanel" data-tab-panel="youtube">
-        <div class="video-embed-frame">
+        <div class="glass-card video-stage">
           <iframe
             src="https://www.youtube.com/embed/videoseries?si=07XkLjkJNklctbKJ&list=PL-NsTPbjEQgZZ0z06u4cXSHmjzjbP-eiK"
             title="Crucible Science Exploratorium IISER TVM YouTube Playlist"
@@ -119,26 +182,30 @@
             allowfullscreen>
           </iframe>
         </div>
-        <p style="text-align:center; margin-top:14px; font-size:14px; color:#76747b;">
-          Watch more on <a href="https://www.youtube.com/@Crucible_IISERTVM" target="_blank" rel="noopener noreferrer" style="color:#372875; font-weight:600;">Crucible: Science Exploratorium IISER TVM (@Crucible_IISERTVM)</a>
+        <p style="margin-top:14px; font-size:14px; color:var(--muted);">
+          Subscribe on <a href="https://www.youtube.com/@Crucible_IISERTVM" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">Crucible: Science Exploratorium IISER TVM (@Crucible_IISERTVM)</a>
         </p>
       </div>
     </section>
 
-    <!-- Our Team Section -->
-    <section class="team-section container" aria-labelledby="team-heading">
-      <h2 id="team-heading" class="team-heading">OUR TEAM</h2>
+    <hr class="prism-divider" />
+
+    <!-- Our Team -->
+    <section class="container section-pad reveal" aria-labelledby="team-heading">
+      <div class="section-head">
+        <span class="eyebrow">People Behind the Science</span>
+        <h2 id="team-heading" class="section-title">Our Team</h2>
+      </div>
       <div class="team-layout">
-        <div class="team-intro-col">
-          <img class="team-sunburst" src="assets/img/brand/deco-4.svg" alt="" aria-hidden="true" />
-          <p class="team-intro-text">
+        <div class="glass-card team-intro-card" data-tilt data-tilt-max="5">
+          <p>
             At the heart of Crucible is a passionate and diverse team committed to making science engaging, accessible, and inspiring for everyone.
           </p>
         </div>
         <div class="accordion-group" data-accordion="single">
-          <div class="accordion-item" data-accordion-item>
-            <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="false">
-              <span>CORE TEAM</span>
+          <div class="accordion-item open" data-accordion-item>
+            <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="true">
+              <span>CORE TEAM (15)</span>
               <span class="chevron" aria-hidden="true">&#8964;</span>
             </button>
             <div class="accordion-body">
@@ -148,7 +215,7 @@
 
           <div class="accordion-item" data-accordion-item>
             <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="false">
-              <span>STUDENT VOLUNTEERS</span>
+              <span>STUDENT VOLUNTEERS (7)</span>
               <span class="chevron" aria-hidden="true">&#8964;</span>
             </button>
             <div class="accordion-body">
@@ -158,7 +225,7 @@
 
           <div class="accordion-item" data-accordion-item>
             <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="false">
-              <span>SAC CORE MEMBERS</span>
+              <span>SAC CORE MEMBERS (16)</span>
               <span class="chevron" aria-hidden="true">&#8964;</span>
             </button>
             <div class="accordion-body">
@@ -168,10 +235,6 @@
         </div>
       </div>
     </section>
-
-    <div class="botanical-flourish">
-      <img src="assets/img/brand/deco-2.svg" alt="" aria-hidden="true" />
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -180,13 +243,16 @@
     </p>
     <div class="footer-links">
       <a href="booking.html">Book a Slot</a>
+      <a href="exhibits.html">Exhibits</a>
       <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>
 
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/scene3d.js"></script>
+  <script src="assets/js/tilt3d.js"></script>
   <script src="assets/js/home.js"></script>
 </body>
 </html>

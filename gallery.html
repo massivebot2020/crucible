@@ -8,14 +8,15 @@
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate"><img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" /></span>
+        <span class="brand-wordmark"><strong>CRUCIBLE</strong><span>IISER TVM</span></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -24,29 +25,36 @@
         <a class="nav-pill active" href="gallery.html">Gallery</a>
         <a class="nav-pill" href="outreach.html">Public Outreach</a>
         <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate"><img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" /></span>
       </a>
     </div>
   </header>
 
   <main>
-    <section class="gallery-intro">
-      <h1>Inauguration of Crucible Science Exploratorium</h1>
-      <p>
-        Crucible Science Exploratorium was inaugurated on 21st of July 2024 by our Director, Prof. J. N. Moorthy and Prof. Arvind A. Natu (BoG). A brief glimpse of the day through our photo collection.
+    <section class="container page-hero">
+      <span class="eyebrow"><span class="pulse-dot"></span> 21 July 2024 &middot; Visual Archive</span>
+      <h1 class="section-title">Inauguration &amp; Event Gallery</h1>
+      <p class="section-subtitle">
+        Crucible Science Exploratorium was inaugurated on 21st of July 2024 by our Director, Prof. J. N. Moorthy and Prof. Arvind A. Natu (BoG). Click any photo to expand in full screen.
       </p>
     </section>
 
-    <section class="carousel-shell" aria-label="Inauguration photo carousel">
-      <button class="carousel-btn prev" type="button" aria-label="Previous inauguration photos">&#8249;</button>
-      <div id="inaug-track" class="carousel-track"></div>
-      <button class="carousel-btn next" type="button" aria-label="Next inauguration photos">&#8250;</button>
+    <section class="container" aria-label="Inauguration photo carousel">
+      <div class="carousel-shell">
+        <button class="carousel-btn prev" type="button" aria-label="Previous inauguration photos">&#8249;</button>
+        <div id="inaug-track" class="carousel-track"></div>
+        <button class="carousel-btn next" type="button" aria-label="Next inauguration photos">&#8250;</button>
+      </div>
     </section>
 
-    <section class="gallery-albums-section container" aria-labelledby="gallery-albums-heading">
-      <h2 id="gallery-albums-heading" class="section-title" style="margin-bottom:20px;">Gallery</h2>
+    <section class="container section-pad" aria-labelledby="gallery-albums-heading">
+      <div class="section-head">
+        <span class="eyebrow">School Visits &amp; Celebrations</span>
+        <h2 id="gallery-albums-heading" class="section-title">Event Albums</h2>
+      </div>
       <div id="gallery-albums" data-accordion="multi"></div>
     </section>
   </main>
@@ -58,12 +66,13 @@
     <div class="footer-links">
       <a href="booking.html">Book a Slot</a>
       <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>
 
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/tilt3d.js"></script>
   <script src="assets/js/gallery.js"></script>
 </body>
 </html>

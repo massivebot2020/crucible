@@ -8,14 +8,15 @@
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate"><img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" /></span>
+        <span class="brand-wordmark"><strong>CRUCIBLE</strong><span>IISER TVM</span></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -24,18 +25,19 @@
         <a class="nav-pill" href="gallery.html">Gallery</a>
         <a class="nav-pill" href="outreach.html">Public Outreach</a>
         <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate"><img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" /></span>
       </a>
     </div>
   </header>
 
-  <main>
-    <article class="article-wrap">
-      <div class="blog-meta">Crucible &middot; Indian Scientist Blog Series &middot; Apr 29, 2025 &middot; 2 min read</div>
+  <main class="article-wrap">
+    <article class="glass-card article-card">
+      <div class="blog-meta">CRUCIBLE &middot; INDIAN SCIENTIST BLOG SERIES &middot; APR 29, 2025 &middot; 2 MIN READ</div>
       <h1>Satyendra Nath Bose</h1>
-      <p style="font-size:18px; color:#55525d;">
+      <p style="font-size:18px; color:var(--muted);">
         In this Indian Scientist Blog Series we are covering Satyendra Nath Bose and his contribution to Physics.
       </p>
 
@@ -88,8 +90,8 @@
     </p>
     <div class="footer-links">
       <a href="booking.html">Book a Slot</a>
-      <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="exhibits.html">Exhibits</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>

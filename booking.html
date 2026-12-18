@@ -8,14 +8,15 @@
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate"><img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" /></span>
+        <span class="brand-wordmark"><strong>CRUCIBLE</strong><span>IISER TVM</span></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -23,32 +24,31 @@
         <a class="nav-pill" href="exhibits.html">Exhibits</a>
         <a class="nav-pill" href="gallery.html">Gallery</a>
         <a class="nav-pill" href="outreach.html">Public Outreach</a>
-        <a class="nav-pill active" href="visit.html">Plan Your Visit</a>
+        <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate"><img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" /></span>
       </a>
     </div>
   </header>
 
   <main class="container booking-page">
-    <div class="booking-header">
-      <a href="visit.html" style="display:inline-block; margin-bottom:10px; font-size:14px; color:#76747b; text-decoration:none;">&larr; Back to Plan Your Visit</a>
-      <h1>Schedule your service or equipment room</h1>
-      <p>Select a room or equipment resource, pick an available date and time, and submit your request for manual approval with automatic Google Calendar sync.</p>
+    <div class="section-head">
+      <span class="eyebrow"><span class="pulse-dot"></span> Live Google Calendar Sync &middot; Manual Approval</span>
+      <h1 class="section-title">Equipment &amp; Room Slot Booking</h1>
+      <p class="section-subtitle">Select a room or equipment setup, choose an open IST slot, and submit your request. Approved slots sync automatically to Google Calendar.</p>
     </div>
 
     <div id="config-banner" class="config-banner" role="status" style="display:none;"></div>
 
-    <!-- Resource Switcher Pills -->
     <div id="resource-selector" class="resource-selector" role="tablist" aria-label="Select room or equipment"></div>
 
-    <!-- 3-Column Booking Workspace -->
     <div class="booking-grid">
       <!-- Column 1: Calendar -->
-      <section aria-label="Select date">
+      <section class="glass-card booking-panel" aria-label="Select date">
         <div class="booking-col-head">
-          <h2>Select a date</h2>
+          <h2>01 &middot; Date</h2>
           <span class="tz-label">IST (UTC+5:30)</span>
         </div>
         <div class="cal-nav">
@@ -61,25 +61,25 @@
         </div>
         <div id="cal-days" class="cal-days"></div>
         <div class="cal-legend">
-          <span><span class="legend-dot" style="background:#7b62df;"></span>Open weekday</span>
-          <span><span class="legend-dot" style="background:#2f2b36;"></span>Selected</span>
+          <span><span class="legend-dot" style="background:var(--cyan);"></span>Open weekday</span>
+          <span><span class="legend-dot" style="background:var(--violet);"></span>Selected</span>
         </div>
       </section>
 
       <!-- Column 2: Time Slots -->
-      <section aria-label="Select time slot">
+      <section class="glass-card booking-panel" aria-label="Select time slot">
         <div class="booking-col-head">
-          <h2>Available time slots</h2>
-          <span class="tz-label" id="tz-full-label">India Standard Time (IST)</span>
+          <h2>02 &middot; Time Slot</h2>
+          <span class="tz-label" id="tz-full-label">India Standard Time</span>
         </div>
         <p id="slots-date-label" class="slots-date-label">Select a date to view slots.</p>
         <div id="slots-container" class="slots-grid"></div>
       </section>
 
       <!-- Column 3: Service Summary & Request Form -->
-      <section aria-label="Service details and booking form">
+      <section class="glass-card booking-panel" aria-label="Service details and booking form">
         <div class="booking-col-head">
-          <h2>Service details</h2>
+          <h2>03 &middot; Request</h2>
           <span class="tz-label">Manual Approval</span>
         </div>
 
@@ -118,7 +118,7 @@
             <textarea id="req-notes" name="notes" rows="3" placeholder="Mention specific apparatus, experiments, refreshments, or teacher session requests..."></textarea>
           </div>
 
-          <button id="submit-booking-btn" class="btn-dark btn-pill" type="submit" disabled>
+          <button id="submit-booking-btn" class="btn-primary" type="submit" disabled style="width:100%;">
             Select a Time Slot to Request
           </button>
 
@@ -135,7 +135,7 @@
     <div class="footer-links">
       <a href="visit.html">Plan Your Visit</a>
       <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>

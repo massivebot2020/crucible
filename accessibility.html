@@ -7,14 +7,15 @@
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate"><img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" /></span>
+        <span class="brand-wordmark"><strong>CRUCIBLE</strong><span>IISER TVM</span></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -23,17 +24,18 @@
         <a class="nav-pill" href="gallery.html">Gallery</a>
         <a class="nav-pill" href="outreach.html">Public Outreach</a>
         <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate"><img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" /></span>
       </a>
     </div>
   </header>
 
-  <main>
-    <article class="article-wrap">
+  <main class="article-wrap">
+    <article class="glass-card article-card">
+      <div class="blog-meta">CRUCIBLE SCIENCE EXPLORATORIUM &middot; IISER TVM</div>
       <h1>Accessibility Statement</h1>
-      <p style="color:#76747b;">Crucible Science Exploratorium &middot; IISER Thiruvananthapuram</p>
 
       <h2>Physical Accessibility at the Science Centre</h2>
       <p>
@@ -42,13 +44,13 @@
 
       <h2>Digital Accessibility</h2>
       <p>
-        This website is built with semantic HTML, keyboard-navigable controls, accessible contrast, and responsive layouts aligned with WCAG 2.1 Level AA best practices. Crucible is part of the Indian Institute of Science Education and Research Thiruvananthapuram (<a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">iisertvm.ac.in</a>).
+        This website respects reduced-motion preferences, supports keyboard navigation, and maintains clear contrast across all interactive exhibits and slot booking controls. Crucible is part of the Indian Institute of Science Education and Research Thiruvananthapuram (<a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">iisertvm.ac.in</a>).
       </p>
 
       <h2>Feedback &amp; Assistance</h2>
       <p>
-        If you experience any accessibility barrier on this website or need special arrangements for your campus visit, please contact us at
-        <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>.
+        If you encounter any accessibility barrier or need special arrangements for your campus visit, please contact us at
+        <a href="mailto:crucible@iisertvm.ac.in" style="color:var(--cyan);">crucible@iisertvm.ac.in</a>.
       </p>
     </article>
   </main>
@@ -60,7 +62,6 @@
     <div class="footer-links">
       <a href="booking.html">Book a Slot</a>
       <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>

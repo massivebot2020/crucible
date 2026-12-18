@@ -1,5 +1,5 @@
 /**
- * Exhibits List (exhibits.html) & Exhibit Detail (exhibit.html?slug=...)
+ * Exhibits List (exhibits.html) & Exhibit Detail (exhibit.html?slug=...) — 3D Edition
  */
 (async function () {
   try {
@@ -21,8 +21,8 @@
 
         if (headingEl) {
           headingEl.textContent = activeCategory
-            ? `Exhibit List — ${activeCategory}`
-            : 'Exhibit List';
+            ? activeCategory
+            : 'All Interactive Exhibits';
         }
         if (resetBtn) {
           resetBtn.classList.toggle('visible', Boolean(activeCategory));
@@ -30,10 +30,10 @@
 
         if (!items.length) {
           gridEl.innerHTML = `
-            <div style="grid-column:1/-1; text-align:center; padding:40px 16px; color:#76747b;">
-              Exhibits for <strong>${activeCategory}</strong> are coming soon.
+            <div class="glass-card" style="grid-column:1/-1; text-align:center; padding:48px 20px; color:var(--muted);">
+              Exhibits for <strong style="color:var(--ink);">${activeCategory}</strong> are being curated soon.
               <br/><br/>
-              <button type="button" class="btn-outline" id="show-all-empty">Show All Exhibits</button>
+              <button type="button" class="btn-glass" id="show-all-empty">Show All Exhibits</button>
             </div>
           `;
           const btn = document.getElementById('show-all-empty');
@@ -41,14 +41,22 @@
           return;
         }
 
-        gridEl.innerHTML = items.map((ex) => `
-          <article class="exhibit-card">
-            <img class="exhibit-thumb" src="${ex.image}" alt="${ex.title}" loading="lazy" />
-            <h2>${ex.title}</h2>
-            <p>${ex.shortDescription || '&nbsp;'}</p>
-            <a class="btn-dark" href="exhibit.html?slug=${encodeURIComponent(ex.slug)}">Start Now</a>
-          </article>
-        `).join('');
+        gridEl.innerHTML = items.map((ex) => {
+          const code = String(exhibits.indexOf(ex) + 1).padStart(2, '0');
+          return `
+            <article class="glass-card exhibit-card" data-tilt data-tilt-max="6">
+              <div class="exhibit-thumb-wrap">
+                <span class="exhibit-code">EX-${code}</span>
+                <img class="exhibit-thumb" src="${ex.image}" alt="${ex.title}" loading="lazy" />
+              </div>
+              <div class="exhibit-card-body">
+                <h2>${ex.title}</h2>
+                <p>${ex.shortDescription || '&nbsp;'}</p>
+                <a class="btn-primary" href="exhibit.html?slug=${encodeURIComponent(ex.slug)}" style="padding:10px 18px; font-size:13.5px; align-self:flex-start;">Explore Exhibit &rarr;</a>
+              </div>
+            </article>
+          `;
+        }).join('');
       }
 
       function clearFilter() {
@@ -87,6 +95,7 @@
       const nextEx = exhibits[(idx + 1) % exhibits.length];
 
       document.title = `${ex.title} | Crucible — IISER TVM`;
+      const codeEl = document.getElementById('exhibit-code-badge');
       const titleEl = document.getElementById('exhibit-title');
       const subEl = document.getElementById('exhibit-subtitle');
       const imgEl = document.getElementById('exhibit-image');
@@ -95,6 +104,7 @@
       const prevLink = document.getElementById('exhibit-prev');
       const nextLink = document.getElementById('exhibit-next');
 
+      if (codeEl) codeEl.textContent = `EX-${String(idx + 1).padStart(2, '0')} · ${ex.category}`;
       if (titleEl) titleEl.textContent = ex.title;
       if (subEl) subEl.textContent = ex.shortDescription || '';
       if (imgEl) {
@@ -108,20 +118,20 @@
         bookSlotEl.innerHTML = `
           <div class="exhibit-book-callout">
             <div>
-              <strong>Want to try this setup hands-on?</strong>
-              <div style="font-size:14px; color:#55525d;">Reserve an equipment room slot with manual approval &amp; Google Calendar confirmation.</div>
+              <strong style="color:var(--ink); font-size:17px;">Experience ${ex.title} Hands-On</strong>
+              <div style="font-size:14px; color:var(--muted); margin-top:4px;">Reserve an equipment room slot with manual approval &amp; automatic Google Calendar sync.</div>
             </div>
-            <a class="btn-dark btn-pill" href="booking.html?resource=${encodeURIComponent(ex.bookableResourceId)}">Request Room Slot</a>
+            <a class="btn-primary" href="booking.html?resource=${encodeURIComponent(ex.bookableResourceId)}">Request Room Slot</a>
           </div>
         `;
       }
       if (prevLink) {
         prevLink.href = `exhibit.html?slug=${encodeURIComponent(prevEx.slug)}`;
-        prevLink.textContent = `← Previous Item (${prevEx.title})`;
+        prevLink.textContent = `← ${prevEx.title}`;
       }
       if (nextLink) {
         nextLink.href = `exhibit.html?slug=${encodeURIComponent(nextEx.slug)}`;
-        nextLink.textContent = `Next Item (${nextEx.title}) →`;
+        nextLink.textContent = `${nextEx.title} →`;
       }
     }
   } catch (err) {

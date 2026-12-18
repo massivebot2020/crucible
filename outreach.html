@@ -8,14 +8,15 @@
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate"><img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" /></span>
+        <span class="brand-wordmark"><strong>CRUCIBLE</strong><span>IISER TVM</span></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -24,49 +25,56 @@
         <a class="nav-pill" href="gallery.html">Gallery</a>
         <a class="nav-pill active" href="outreach.html">Public Outreach</a>
         <a class="nav-pill" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate"><img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" /></span>
       </a>
     </div>
   </header>
 
-  <main>
-    <section class="outreach-video-band" aria-label="Science outreach interviews">
-      <div class="outreach-video-grid">
-        <div class="yt-box">
-          <iframe
-            src="https://www.youtube.com/embed/z-3Ciafl_ro"
-            title="Conversation with Joy Mitra – An experimental physicist who tinkers with nano-interfaces | IISER Tvm"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="yt-box">
-          <iframe
-            src="https://www.youtube.com/embed/7-rJYSHchGQ"
-            title="What It Takes to Be a Scientist | IISER TVM Prof Joy Mitra on Science Communication"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-    </section>
+  <main class="container page-hero">
+    <span class="eyebrow"><span class="pulse-dot"></span> Science Communication</span>
+    <h1 class="section-title">Public Outreach</h1>
+    <p class="section-subtitle" style="margin-bottom:32px;">Conversations on experimental physics, science communication, and student outreach initiatives across Kerala.</p>
 
-    <section class="outreach-photos-section" aria-label="Outreach event photos">
+    <div class="outreach-video-grid">
+      <div class="glass-card video-stage" data-tilt data-tilt-max="4">
+        <iframe
+          src="https://www.youtube.com/embed/z-3Ciafl_ro"
+          title="Conversation with Joy Mitra – An experimental physicist who tinkers with nano-interfaces | IISER Tvm"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="glass-card video-stage" data-tilt data-tilt-max="4">
+        <iframe
+          src="https://www.youtube.com/embed/7-rJYSHchGQ"
+          title="What It Takes to Be a Scientist | IISER TVM Prof Joy Mitra on Science Communication"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <section aria-label="Outreach event photos" style="margin-top:44px;">
+      <div class="section-head">
+        <span class="eyebrow">Community Moments</span>
+        <h2 class="section-title" style="font-size:30px;">Workshops &amp; Competitions</h2>
+      </div>
       <div class="outreach-grid">
-        <div class="outreach-photo" data-lightbox>
+        <div class="glass-card outreach-photo" data-tilt data-tilt-max="6" data-lightbox>
           <img src="assets/img/outreach/outreach-1.jpg" alt="Student outreach group photo at IISER TVM" loading="lazy" />
         </div>
-        <div class="outreach-photo" data-lightbox>
+        <div class="glass-card outreach-photo" data-tilt data-tilt-max="6" data-lightbox>
           <img src="assets/img/outreach/outreach-2.jpg" alt="Interactive student science session inside Crucible" loading="lazy" />
         </div>
-        <div class="outreach-photo" data-lightbox>
+        <div class="glass-card outreach-photo" data-tilt data-tilt-max="6" data-lightbox>
           <img src="assets/img/outreach/outreach-3.jpg" alt="INYAS and Crucible What Science Means to Me competition" loading="lazy" />
         </div>
-        <div class="outreach-photo" data-lightbox>
+        <div class="glass-card outreach-photo" data-tilt data-tilt-max="6" data-lightbox>
           <img src="assets/img/outreach/outreach-4.jpg" alt="Faculty and students during science communication session" loading="lazy" />
         </div>
       </div>
@@ -80,11 +88,12 @@
     <div class="footer-links">
       <a href="booking.html">Book a Slot</a>
       <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>
 
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/tilt3d.js"></script>
 </body>
 </html>

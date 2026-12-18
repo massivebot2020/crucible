@@ -8,14 +8,15 @@
   <link rel="icon" type="image/png" href="assets/img/brand/crucible-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-left" href="index.html" aria-label="Crucible Home">
-        <img src="assets/img/brand/crucible-logo.png" alt="Crucible Science Exploratorium Logo" />
+      <a class="brand-badge" href="index.html" aria-label="Crucible Home">
+        <span class="brand-logo-plate"><img src="assets/img/brand/crucible-logo.png" alt="Crucible Logo" /></span>
+        <span class="brand-wordmark"><strong>CRUCIBLE</strong><span>IISER TVM</span></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" data-main-nav aria-label="Primary Navigation">
@@ -24,15 +25,19 @@
         <a class="nav-pill" href="gallery.html">Gallery</a>
         <a class="nav-pill" href="outreach.html">Public Outreach</a>
         <a class="nav-pill active" href="visit.html">Plan Your Visit</a>
+        <a class="nav-cta" href="booking.html">Book a Slot</a>
       </nav>
-      <a class="brand-right" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
-        <img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" />
+      <a class="brand-badge brand-right-wrap" href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="IISER Thiruvananthapuram">
+        <span class="brand-logo-plate"><img src="assets/img/brand/iiser-logo.svg" alt="IISER Thiruvananthapuram Logo" /></span>
       </a>
     </div>
   </header>
 
-  <main>
-    <!-- Campus Hero Carousel -->
+  <main class="container page-hero">
+    <span class="eyebrow"><span class="pulse-dot"></span> Vithura Campus &middot; Western Ghats</span>
+    <h1 class="section-title">Plan Your Visit</h1>
+    <p class="section-subtitle" style="margin-bottom:28px;">Entry is free with prior booking. Reserve an exhibit hall, tinkering lab, or equipment room slot with real-time Google Calendar availability.</p>
+
     <section class="campus-carousel" aria-label="IISER Thiruvananthapuram Vithura Campus">
       <div class="campus-slide active">
         <img src="assets/img/campus/campus-1.jpg" alt="IISER Thiruvananthapuram Vithura campus surrounded by misty Western Ghats hills" />
@@ -40,13 +45,17 @@
       <div class="campus-slide">
         <img src="assets/img/campus/campus-2.jpg" alt="IISER Thiruvananthapuram campus view" />
       </div>
+      <div class="campus-caption">
+        <strong style="color:var(--ink); display:block;">IISER Thiruvananthapuram</strong>
+        <span style="font-size:13px; color:var(--muted);">Maruthamala PO, Vithura, Kerala &middot; Mon–Fri 1:00 pm – 5:00 pm IST</span>
+      </div>
       <button id="campus-prev" class="carousel-btn prev" type="button" aria-label="Previous campus photo">&#8249;</button>
       <button id="campus-next" class="carousel-btn next" type="button" aria-label="Next campus photo">&#8250;</button>
     </section>
 
-    <!-- What to Expect & Additional Info -->
-    <section class="container visit-info-grid">
-      <div class="visit-info-col">
+    <section class="visit-info-grid">
+      <div class="glass-card visit-info-card" data-tilt data-tilt-max="4">
+        <span class="eyebrow">Experience</span>
         <h2>What to Expect</h2>
         <ul>
           <li>Interactive science exhibits and live demos.</li>
@@ -56,7 +65,8 @@
           <li>Opportunity to interact with researchers.</li>
         </ul>
       </div>
-      <div class="visit-info-col">
+      <div class="glass-card visit-info-card" data-tilt data-tilt-max="4">
+        <span class="eyebrow">Logistics</span>
         <h2>Additional Information</h2>
         <ul>
           <li>Entry is free of cost but requires prior booking.</li>
@@ -68,23 +78,25 @@
       </div>
     </section>
 
-    <!-- Book a Service / Equipment Rooms -->
-    <section class="container services-section" aria-labelledby="services-heading">
-      <h2 id="services-heading" class="services-heading">BOOK A SERVICE &amp; EQUIPMENT ROOMS</h2>
-      <p class="services-subheading">
-        Select an exhibit hall, tinkering lab, or equipment room below to request a slot. All bookings are manually reviewed by our coordinator and automatically synced to Google Calendar once approved.
-      </p>
+    <section aria-labelledby="services-heading">
+      <div class="section-head">
+        <span class="eyebrow">Live Slot Reservations</span>
+        <h2 id="services-heading" class="section-title">Book a Service or Equipment Room</h2>
+        <p class="section-subtitle">Choose a space below to open the live availability calendar. Approved bookings automatically send a Google Calendar invite.</p>
+      </div>
       <div id="services-grid" class="services-grid"></div>
     </section>
 
-    <!-- Contact Us -->
-    <section class="container contact-section">
-      <h2>Contact Us</h2>
-      <p>
-        For any queries or to discuss custom sessions, write to us at
-        <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
-      </p>
-      <p>IISER Thiruvananthapuram, Vithura Campus</p>
+    <section class="glass-card contact-card" data-tilt data-tilt-max="3">
+      <div>
+        <span class="eyebrow">Custom Sessions &amp; Queries</span>
+        <h2 style="font-family:var(--font-display); font-size:28px; margin:0 0 8px; color:var(--ink);">Contact Us</h2>
+        <p style="margin:0; color:var(--muted);">
+          For custom school visits, workshops, or general inquiries, write to
+          <a href="mailto:crucible@iisertvm.ac.in" style="color:var(--cyan); font-weight:600; text-decoration:none;">crucible@iisertvm.ac.in</a>
+        </p>
+      </div>
+      <a class="btn-primary" href="booking.html">Open Slot Calendar &rarr;</a>
     </section>
   </main>
 
@@ -95,12 +107,13 @@
     <div class="footer-links">
       <a href="booking.html">Book a Slot</a>
       <a href="blog.html">Science Blog</a>
-      <a href="accessibility.html">Accessibility Statement</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="mailto:crucible@iisertvm.ac.in">crucible@iisertvm.ac.in</a>
     </div>
   </footer>
 
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/tilt3d.js"></script>
   <script src="assets/js/visit.js"></script>
 </body>
 </html>
