@@ -57,12 +57,13 @@
             <a class="btn-primary" href="booking.html">Book Equipment &amp; Room Slot</a>
             <a class="btn-glass" href="exhibits.html">Explore 16 Exhibits &rarr;</a>
           </div>
-          <div class="scene-controls" role="group" aria-label="3D physics model selector">
-            <button class="scene-btn active" type="button" data-scene-mode="lattice" aria-pressed="true">01 &middot; Quantum Lattice</button>
-            <button class="scene-btn" type="button" data-scene-mode="gyroscope" aria-pressed="false">02 &middot; Gyroscope</button>
+          <div class="scene-controls" role="group" aria-label="3D physics simulation selector">
+            <button class="scene-btn active" type="button" data-scene-mode="threebody" aria-pressed="true">01 &middot; 3-Body Chaos</button>
+            <button class="scene-btn" type="button" data-scene-mode="figure8" aria-pressed="false">02 &middot; Figure-8 Orbit</button>
             <button class="scene-btn" type="button" data-scene-mode="chladni" aria-pressed="false">03 &middot; Chladni Waves</button>
+            <button class="scene-btn" type="button" data-scene-perturb style="color:var(--gold); border-left:1px solid rgba(255,255,255,0.12); padding-left:14px;">&#9889; Perturb</button>
           </div>
-          <div class="scene-hint">DRAG SCULPTURE TO ORBIT IN 3D &middot; MOVE CURSOR FOR PARALLAX</div>
+          <div class="scene-hint">LIVE RK4 3-BODY GRAVITY &middot; DRAG TO ORBIT IN 3D &middot; CLICK PERTURB FOR CHAOS</div>
         </div>
       </div>
     </section>
