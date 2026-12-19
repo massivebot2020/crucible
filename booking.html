@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=7" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -111,25 +111,31 @@
           </div>
 
           <div class="booking-form-fields">
+            <!-- Off-screen honeypot field to catch automated form-filling bots -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="req-website">Website</label>
+              <input id="req-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
             <div class="form-row-2">
               <div class="form-field">
                 <label for="req-name">Full Name *</label>
-                <input id="req-name" name="name" type="text" required placeholder="e.g. Ananya Nair" autocomplete="name" />
+                <input id="req-name" name="name" type="text" required maxlength="100" placeholder="e.g. Ananya Nair" autocomplete="name" />
               </div>
               <div class="form-field">
                 <label for="req-email">Email *</label>
-                <input id="req-email" name="email" type="email" required placeholder="name@institution.edu" autocomplete="email" />
+                <input id="req-email" name="email" type="email" required maxlength="120" placeholder="name@institution.edu" autocomplete="email" />
               </div>
             </div>
 
             <div class="form-row-3">
               <div class="form-field">
                 <label for="req-phone">Phone *</label>
-                <input id="req-phone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX" autocomplete="tel" />
+                <input id="req-phone" name="phone" type="tel" required maxlength="20" placeholder="+91 98XXXXXXXX" autocomplete="tel" />
               </div>
               <div class="form-field">
                 <label for="req-org">School / Institution / Dept *</label>
-                <input id="req-org" name="institution" type="text" required placeholder="e.g. IISER TVM / GVHSS Vithura" />
+                <input id="req-org" name="institution" type="text" required maxlength="150" placeholder="e.g. IISER TVM / GVHSS Vithura" />
               </div>
               <div class="form-field">
                 <label for="req-size">Group Size *</label>
@@ -139,7 +145,23 @@
 
             <div class="form-field">
               <label for="req-notes">Purpose / Equipment Requirements</label>
-              <textarea id="req-notes" name="notes" rows="3" placeholder="Mention specific apparatus, experiments, refreshments, or teacher session requests..."></textarea>
+              <textarea id="req-notes" name="notes" rows="3" maxlength="800" placeholder="Mention specific apparatus, experiments, refreshments, or teacher session requests..."></textarea>
+            </div>
+
+            <!-- Anti-bot Quick Verification (HMAC-signed by backend) -->
+            <div class="security-check-box" id="security-check-box">
+              <div class="security-check-head">
+                <label for="req-challenge-answer">
+                  <strong>Quick Verification *</strong>
+                  <span id="challenge-question" class="challenge-question">Loading verification...</span>
+                </label>
+                <button id="refresh-challenge-btn" type="button" class="challenge-refresh-btn" title="Get a new verification question" aria-label="Refresh verification question">&#8635; New</button>
+              </div>
+              <div class="security-check-input-row">
+                <input id="req-challenge-answer" name="challengeAnswer" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required placeholder="Answer" maxlength="6" />
+                <span class="security-check-note">Protects Crucible's booking calendar from automated spam.</span>
+              </div>
+              <div id="turnstile-slot" class="turnstile-slot" style="display:none;"></div>
             </div>
 
             <div class="submit-row">
@@ -167,8 +189,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=5"></script>
+  <script src="assets/js/config.js?v=6"></script>
   <script src="assets/js/common.js?v=5"></script>
-  <script src="assets/js/booking.js?v=5"></script>
+  <script src="assets/js/booking.js?v=6"></script>
 </body>
 </html>

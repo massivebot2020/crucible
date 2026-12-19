@@ -6,7 +6,11 @@
 (async function () {
   const cfg = window.CRUCIBLE_CONFIG || {};
   const API_URL = (cfg.BOOKING_API_URL || '').trim();
+  const TURNSTILE_SITE_KEY = (cfg.TURNSTILE_SITE_KEY || '').trim();
   const IS_LIVE = Boolean(API_URL);
+  const COOLDOWN_KEY = 'crucible_booking_last_submit_ms';
+  const CLIENT_COOLDOWN_MS = 60 * 1000;
+  const MAX_ADVANCE_DAYS = 90;
 
   const bannerEl = document.getElementById('config-banner');
   const selectorEl = document.getElementById('resource-selector');
@@ -21,6 +25,10 @@
   const submitBtn = document.getElementById('submit-booking-btn');
   const feedbackEl = document.getElementById('booking-feedback');
   const groupSizeInput = document.getElementById('req-size');
+  const challengeQuestionEl = document.getElementById('challenge-question');
+  const challengeInputEl = document.getElementById('req-challenge-answer');
+  const refreshChallengeBtn = document.getElementById('refresh-challenge-btn');
+  const turnstileSlotEl = document.getElementById('turnstile-slot');
 
   let siteMeta = null;
   let resources = [];
@@ -33,6 +41,80 @@
   let customStart = '09:30';
   let customEnd = '11:30';
   const demoLockedSlots = new Map();
+  let formLoadedAt = Date.now();
+  let challengeState = { mode: 'loading', nonce: '', ts: 0, sig: '', expectedLocal: null, minFillMs: 3000 };
+  let turnstileToken = '';
+  let turnstileWidgetId = null;
+
+  function setLocalChallenge() {
+    const a = 2 + Math.floor(Math.random() * 8);
+    const b = 2 + Math.floor(Math.random() * 8);
+    challengeState = {
+      mode: 'local',
+      nonce: '',
+      ts: Date.now(),
+      sig: '',
+      expectedLocal: String(a + b),
+      minFillMs: 3000
+    };
+    if (challengeQuestionEl) challengeQuestionEl.textContent = `What is ${a} + ${b}?`;
+    if (challengeInputEl) challengeInputEl.value = '';
+    formLoadedAt = Date.now();
+  }
+
+  async function loadChallenge() {
+    if (challengeQuestionEl) challengeQuestionEl.textContent = 'Loading...';
+    if (challengeInputEl) challengeInputEl.value = '';
+    if (!IS_LIVE) {
+      setLocalChallenge();
+      return;
+    }
+    try {
+      const resp = await fetch(`${API_URL}?action=challenge`, { cache: 'no-store' });
+      const data = await resp.json();
+      if (data && data.ok && data.nonce && data.ts && data.sig && data.question) {
+        challengeState = {
+          mode: 'server',
+          nonce: data.nonce,
+          ts: Number(data.ts),
+          sig: data.sig,
+          expectedLocal: null,
+          minFillMs: Number(data.minFillMs || 3000)
+        };
+        if (challengeQuestionEl) challengeQuestionEl.textContent = data.question;
+        formLoadedAt = Date.now();
+        return;
+      }
+    } catch (err) {
+      console.warn('Challenge fetch fell back to local check:', err);
+    }
+    setLocalChallenge();
+  }
+
+  function initTurnstileIfConfigured() {
+    if (!TURNSTILE_SITE_KEY || !turnstileSlotEl) return;
+    turnstileSlotEl.style.display = 'block';
+    const renderWidget = () => {
+      if (!window.turnstile) return;
+      turnstileWidgetId = window.turnstile.render(turnstileSlotEl, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'dark',
+        callback: (token) => { turnstileToken = token || ''; },
+        'expired-callback': () => { turnstileToken = ''; },
+        'error-callback': () => { turnstileToken = ''; }
+      });
+    };
+    if (window.turnstile) {
+      renderWidget();
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.onload = renderWidget;
+    document.head.appendChild(script);
+  }
 
   function getTodayIST() {
     const now = new Date();
@@ -94,6 +176,9 @@
     const today = getTodayIST();
     const candidateStr = toDateStr(y, mZero, d);
     if (candidateStr < today.dateStr) return false;
+    const maxDt = new Date(Date.UTC(today.year, today.month, today.day + MAX_ADVANCE_DAYS));
+    const maxStr = toDateStr(maxDt.getUTCFullYear(), maxDt.getUTCMonth(), maxDt.getUTCDate());
+    if (candidateStr > maxStr) return false;
     const dow = new Date(Date.UTC(y, mZero, d)).getUTCDay();
     return resource.days.includes(dow);
   }
@@ -469,9 +554,34 @@
     renderCalendar();
   });
 
+  if (refreshChallengeBtn) {
+    refreshChallengeBtn.addEventListener('click', () => {
+      clearFeedback();
+      loadChallenge();
+    });
+  }
+
   formEl.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearFeedback();
+
+    // 1) Honeypot check
+    const honeypotVal = formEl.website ? formEl.website.value.trim() : '';
+    if (honeypotVal) {
+      showFeedback('error', 'Unable to process this request.');
+      return;
+    }
+
+    // 2) Client-side burst cooldown (prevents rapid double-submits)
+    try {
+      const lastSubmit = Number(window.localStorage.getItem(COOLDOWN_KEY) || 0);
+      const waitMs = CLIENT_COOLDOWN_MS - (Date.now() - lastSubmit);
+      if (lastSubmit > 0 && waitMs > 0) {
+        const waitSec = Math.ceil(waitMs / 1000);
+        showFeedback('error', `Please wait ${waitSec} seconds before submitting another booking request.`);
+        return;
+      }
+    } catch (_) {}
 
     if (!selectedSlot || !selectedDateStr) {
       showFeedback('error', 'Please select a date and time slot first.');
@@ -484,23 +594,56 @@
       return;
     }
 
+    // 3) Minimum human fill time check
+    const minFillMs = challengeState.minFillMs || 3000;
+    if (Date.now() - formLoadedAt < minFillMs) {
+      showFeedback('error', 'Please take a moment to review your details before submitting.');
+      return;
+    }
+
     const name = formEl.name.value.trim();
     const email = formEl.email.value.trim();
     const phone = formEl.phone.value.trim();
     const institution = formEl.institution.value.trim();
     const groupSize = Number(formEl.groupSize.value);
     const notes = formEl.notes.value.trim();
+    const challengeAnswer = challengeInputEl ? challengeInputEl.value.trim() : '';
 
     if (!name || !email || !phone || !institution) {
       showFeedback('error', 'Please fill in all required fields (Name, Email, Phone, and School/Institution).');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       showFeedback('error', 'Please enter a valid email address.');
+      return;
+    }
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      showFeedback('error', 'Please enter a valid phone number (7–15 digits).');
+      return;
+    }
+    if (/(https?:\/\/|www\.)/i.test(name) || /(https?:\/\/|www\.)/i.test(institution)) {
+      showFeedback('error', 'Links are not allowed in Name or Institution fields.');
       return;
     }
     if (!Number.isFinite(groupSize) || groupSize < 1 || groupSize > activeResource.maxGroupSize) {
       showFeedback('error', `Group size must be between 1 and ${activeResource.maxGroupSize} for ${activeResource.name}.`);
+      return;
+    }
+
+    // 4) Quick Verification check
+    if (!challengeAnswer) {
+      showFeedback('error', 'Please enter the answer to the Quick Verification question.');
+      if (challengeInputEl) challengeInputEl.focus();
+      return;
+    }
+    if (challengeState.mode === 'local' && challengeAnswer !== challengeState.expectedLocal) {
+      showFeedback('error', 'Incorrect verification answer. Please check the math and try again.');
+      if (challengeInputEl) challengeInputEl.focus();
+      return;
+    }
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      showFeedback('error', 'Please complete the anti-bot verification widget before submitting.');
       return;
     }
 
@@ -520,7 +663,13 @@
       phone,
       institution,
       groupSize,
-      notes
+      notes,
+      website: honeypotVal,
+      challengeNonce: challengeState.nonce,
+      challengeTs: challengeState.ts,
+      challengeAnswer,
+      challengeSig: challengeState.sig,
+      turnstileToken
     };
 
     submitBtn.disabled = true;
@@ -532,12 +681,15 @@
       if (!demoLockedSlots.has(key)) demoLockedSlots.set(key, new Map());
       if (!selectedSlot.isCustom) demoLockedSlots.get(key).set(selectedSlot.time, 'pending');
 
+      try { window.localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (_) {}
+
       const bookedLabel = selectedSlot.label;
       selectedSlot = null;
       formEl.reset();
       groupSizeInput.value = '1';
       renderSummary();
       loadSlotsForSelectedDate();
+      loadChallenge();
 
       showFeedback(
         'success',
@@ -556,12 +708,24 @@
       const result = await resp.json();
 
       if (!result.ok) {
-        showFeedback('error', result.error || 'This slot is no longer available. Please pick another time.');
-        selectedSlot = null;
+        const errMsg = result.error || 'This slot is no longer available. Please pick another time.';
+        showFeedback('error', errMsg);
+        if (/expired|processed|verification/i.test(errMsg)) {
+          loadChallenge();
+        }
+        if (/reserved|overlap|available|slot/i.test(errMsg)) {
+          selectedSlot = null;
+          loadSlotsForSelectedDate();
+        }
+        if (window.turnstile && turnstileWidgetId !== null) {
+          window.turnstile.reset(turnstileWidgetId);
+          turnstileToken = '';
+        }
         renderSummary();
-        loadSlotsForSelectedDate();
         return;
       }
+
+      try { window.localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (_) {}
 
       const bookedLabel = selectedSlot.label;
       selectedSlot = null;
@@ -569,6 +733,11 @@
       groupSizeInput.value = '1';
       renderSummary();
       loadSlotsForSelectedDate();
+      loadChallenge();
+      if (window.turnstile && turnstileWidgetId !== null) {
+        window.turnstile.reset(turnstileWidgetId);
+        turnstileToken = '';
+      }
 
       showFeedback(
         'success',
@@ -589,6 +758,8 @@
     siteMeta = await res.json();
     resources = siteMeta.resources || [];
     renderBanner();
+    loadChallenge();
+    initTurnstileIfConfigured();
 
     const params = new URLSearchParams(window.location.search);
     const initialId = params.get('resource') || (resources[0] && resources[0].id);

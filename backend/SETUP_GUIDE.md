@@ -45,3 +45,20 @@ This sets up **100% free** real-time Equipment & Room slot booking with **manual
 - **Approving requests:** Every booking request sends an email to `crucible.booking@gmail.com` with one-click **Approve & Sync Calendar** and **Reject Request** buttons.
 - **Coordinator Dashboard:** Bookmark `<YOUR_WEB_APP_URL>?action=admin&key=<YOUR_ADMIN_KEY>` to view all `PENDING` / `APPROVED` / `REJECTED` requests or cancel an approved booking (which also removes it from Google Calendar).
 - **Adding new Equipment / Rooms:** Add an entry in both `assets/data/resources.json` (frontend) and `CONFIG.RESOURCES` in `backend/Code.gs` (backend), then **Deploy → Manage deployments → Edit → New version**.
+
+---
+
+## Built-in Bot & Spam Protection
+`backend/Code.gs` and `booking.html` include layered protection with zero paid services or third-party keys required:
+- **Server-signed Quick Verification (`?action=challenge`):** Every submission requires a single-use, HMAC-SHA256-signed challenge token (`APPROVAL_SECRET`) with a 3-second minimum fill time and 30-minute expiry. Blocks direct-`POST` scripts and replay attacks.
+- **Honeypot trap (`website`):** Hidden off-screen input that silently rejects form-filling bots before acquiring the script lock.
+- **Multi-layer server-side rate limits (`CONFIG.SECURITY`):**
+  - 2-minute cooldown per email, max 3 requests/day per email, max 3 requests/day per phone
+  - Max 2 simultaneous `PENDING` bookings per email (stops slot-hoarding)
+  - Global burst cap (12/hour) and daily cap (30/day) to protect Gmail's daily sending quota
+- **Input & Spreadsheet hardening:** 8 KB payload cap, Mon–Fri + 90-day advance date bounds, disposable email domain blocking, spam-link filtering, and Google Sheets formula-injection sanitization (`=`, `+`, `-`, `@`).
+
+### Optional: Add Cloudflare Turnstile
+If you ever want an invisible Cloudflare Turnstile widget on top of the built-in checks:
+1. Create a free Turnstile widget at Cloudflare and paste the **Site Key** into `TURNSTILE_SITE_KEY` in `assets/js/config.js`.
+2. In Apps Script **Project Settings → Script Properties**, add `TURNSTILE_SECRET_KEY` with your Turnstile Secret Key.
