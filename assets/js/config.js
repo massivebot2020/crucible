@@ -9,7 +9,7 @@
  * Leave empty ("") to run in local preview/demo mode.
  */
 window.CRUCIBLE_CONFIG = {
-  BOOKING_API_URL: "https://script.google.com/macros/s/AKfycbzkHzhYDSdt25Ziw5SRaWPsCqUAkX2GJzo3LB-_oQCpK8Yp9FumLrTUASS_jGh2Ay3uXg/exec",
+  BOOKING_API_URL: "https://script.google.com/macros/s/AKfycbxsb0guR-Jbw7wuiokd8f-QyD8RYSJJCsaEtEpegpEpniAL9cjpfK0RTY9HgUvFlvO4RA/exec",
   APPROVER_EMAIL: "crucible.booking@gmail.com",
   CONTACT_EMAIL: "crucible@iisertvm.ac.in",
   INSTITUTE_NAME: "Crucible | The Science Exploratorium | IISER TVM",
