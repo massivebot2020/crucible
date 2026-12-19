@@ -20,7 +20,7 @@
 // ---------------------------------------------------------------------------
 const CONFIG = {
   TIMEZONE: 'Asia/Kolkata',
-  APPROVER_EMAIL: 'crucible.booking@gmail.com',
+  APPROVER_EMAIL: 'crucible.booking@gmail.com,crucible@iisertvm.ac.in', // comma-separated; anyone listed can approve via the email buttons
   PUBLIC_CONTACT_EMAIL: 'crucible@iisertvm.ac.in',
   SENDER_NAME: 'Crucible Science Exploratorium — IISER TVM',
   LOCATION: 'Crucible Science Exploratorium, IISER Thiruvananthapuram, Vithura Campus',
