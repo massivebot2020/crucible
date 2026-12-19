@@ -22,6 +22,7 @@ const CONFIG = {
   TIMEZONE: 'Asia/Kolkata',
   APPROVER_EMAIL: 'crucible.booking@gmail.com,crucible@iisertvm.ac.in', // comma-separated; anyone listed can approve via the email buttons
   PUBLIC_CONTACT_EMAIL: 'crucible@iisertvm.ac.in',
+  STAFF_CALENDAR_GUESTS: 'crucible@iisertvm.ac.in', // comma-separated; added to every approved event so it appears in their calendar
   SENDER_NAME: 'Crucible Science Exploratorium — IISER TVM',
   LOCATION: 'Crucible Science Exploratorium, IISER Thiruvananthapuram, Vithura Campus',
   SHEET_NAME: 'Bookings',
@@ -523,7 +524,7 @@ function handleApproveHtml_(bookingId, token) {
     const event = cal.createEvent(eventTitle, startDt, endDt, {
       location: CONFIG.LOCATION,
       description: eventDesc,
-      guests: b.email,
+      guests: [b.email].concat(String(CONFIG.STAFF_CALENDAR_GUESTS || '').split(',')).map(function (e) { return String(e).trim(); }).filter(function (e, i, a) { return e && a.indexOf(e) === i; }).join(','),
       sendInvites: true
     });
 
