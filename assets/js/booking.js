@@ -743,7 +743,8 @@
         'success',
         `<strong>Booking Request Received (Ref: ${result.bookingId})</strong><br/>` +
         `Your request for <strong>${activeResource.name}</strong> on <strong>${formatPrettyDate(selectedDateStr)}</strong> (${bookedLabel} IST) has been sent to the Crucible coordinator for manual approval.<br/>` +
-        `Once approved, you will automatically receive a confirmation email and a Google Calendar invitation.`
+        `Once approved, you will automatically receive a confirmation email and a Google Calendar invitation.<br/>` +
+        `<em>Don't see our email? Please check your Spam/Junk folder and mark it as "Not spam".</em>`
       );
     } catch (err) {
       console.error('Booking submission error:', err);
